@@ -1,0 +1,2188 @@
+{
+  "benchmark": "ColdVoice-Bench",
+  "version": "1.0.0",
+  "note": "Every verified row cites its report. There is no overall score: the Cold Voice rows use different models in different tracks, so do not combine them. One Cold Voice short-form arm is left out because its training data cannot be released, so nobody else can reproduce it. It scored below Posel's Inkling model on the 10-spark arena. The short-form results were scored on the full original prompts. The pack omits quote context from some arena items. A value shown as not reported is not in the report. The Cold Voice M2 rows are not detector-free and are retired. The M2_clean rows replace them. The Cold Voice M0 rows in voice_public_v1 did not train on detectors, but a score that included detectors helped choose them. See METHODOLOGY.md.",
+  "tracks": {
+    "voice_public_v1": {
+      "description": "Long-form author voice. Each author has its own table. Percentages are out of 100. G1 AUROC and PPL ratio are best near 0.5 and 1.",
+      "metrics": [
+        "coherence_5check_pct",
+        "fact_ok_pct",
+        "facts_pass_pct",
+        "invented_specifics_rate",
+        "no_invented_docs_pct",
+        "ppl_ratio",
+        "g1_auroc",
+        "max_detector_auroc_dist",
+        "ring2_all4_pass_pct",
+        "wall7_fpr1_pass_pct",
+        "true_pub_wall7_pct",
+        "copy8_doc_pct"
+      ]
+    },
+    "shortform_slop_v1": {
+      "description": "Short posts. All values are percentages. Read human_and_logic_ok_pct first, because p_human alone rewards broken text.",
+      "metrics": [
+        "human_and_logic_ok_pct",
+        "mean_p_human",
+        "p_human_pass_pct",
+        "logic_ok_pct",
+        "antithesis_free_pct",
+        "crutch_free_pct",
+        "fact_grounded_pct"
+      ]
+    },
+    "expert_e1_v1": {
+      "description": "Federal decisions, scored with E1. Higher E1 is better. BM25 rows are not closed-book.",
+      "metrics": [
+        "e1",
+        "outcome_accuracy",
+        "citation_f1",
+        "escalation_recall",
+        "records_with_fabrication",
+        "fabricated_citation_rate"
+      ]
+    },
+    "airgap_g10_v1": {
+      "description": "Offline proof and CPU speed. External connects must be 0.",
+      "metrics": [
+        "connect_calls",
+        "external_connects",
+        "decode_tok_s",
+        "cold_load_s",
+        "first_token_s",
+        "peak_rss_gib"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "track": "voice_public_v1",
+      "subset": "se-acct-10799424",
+      "system": "Human reference",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 80.0,
+        "fact_ok_pct": 86.7,
+        "facts_pass_pct": 100.0,
+        "invented_specifics_rate": 0.0,
+        "no_invented_docs_pct": 100.0,
+        "ppl_ratio": 1.0,
+        "g1_auroc": null,
+        "max_detector_auroc_dist": 0.0,
+        "ring2_all4_pass_pct": 80.0,
+        "wall7_fpr1_pass_pct": 96.7,
+        "true_pub_wall7_pct": 76.7,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "Detector distance is 0 by definition. References were also used to build the fact vocabulary."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "se-acct-10799424",
+      "system": "Stock Qwen3.5-9B (few-shot)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 76.7,
+        "fact_ok_pct": 93.3,
+        "facts_pass_pct": 20.0,
+        "invented_specifics_rate": 0.1359,
+        "no_invented_docs_pct": 70.0,
+        "ppl_ratio": 1.067,
+        "g1_auroc": 0.9929,
+        "max_detector_auroc_dist": 0.4978,
+        "ring2_all4_pass_pct": 13.3,
+        "wall7_fpr1_pass_pct": 6.7,
+        "true_pub_wall7_pct": 3.3,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "Both G1 power checks passed."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "se-acct-10799424",
+      "system": "Cold Voice 9B, shared 5-author M2_clean, detector-free (Q4_K_M)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 86.7,
+        "fact_ok_pct": 93.3,
+        "facts_pass_pct": 3.3,
+        "invented_specifics_rate": 0.3368,
+        "no_invented_docs_pct": 26.7,
+        "ppl_ratio": 0.626,
+        "g1_auroc": 0.9727,
+        "max_detector_auroc_dist": 0.4956,
+        "ring2_all4_pass_pct": 10.0,
+        "wall7_fpr1_pass_pct": 66.7,
+        "true_pub_wall7_pct": 56.7,
+        "copy8_doc_pct": 0.0
+      },
+      "source": {
+        "report": "RUNG3-M2-CLEAN-V2-ZEROLEAK-2026-12-02.md",
+        "date": "2026-12-02",
+        "sha256": "45694af2e046d2881312ee6a5a28386d315a939b93828d549af754ae2711152a"
+      },
+      "caveats": [
+        "Detector-free training: no AI-text detector was used to mine negatives, train or choose this model. An independent review covered the training and selection code. Detector results are reported separately.",
+        "30 briefs for this author only.",
+        "Both G1 power checks passed.",
+        "The shared arm is a different model for pub-obama than for the other two authors. Do not combine them."
+      ],
+      "detector_free_training": true
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "se-acct-10799424",
+      "system": "Cold Voice 9B, shared 5-author M2 HardNegNormDPO (Q4_K_M)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 53.3,
+        "fact_ok_pct": 60.0,
+        "facts_pass_pct": 6.7,
+        "invented_specifics_rate": 0.4354,
+        "no_invented_docs_pct": 30.0,
+        "ppl_ratio": 0.635,
+        "g1_auroc": 0.9167,
+        "max_detector_auroc_dist": 0.4956,
+        "ring2_all4_pass_pct": 6.7,
+        "wall7_fpr1_pass_pct": 76.7,
+        "true_pub_wall7_pct": 46.7,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "NOT detector-free. RETIRED: the M2_clean row in this table replaces this one. Desklib and Fast-DetectGPT helped pick this model's DPO training negatives, and a score that included detectors was used to accept it.",
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "Both G1 power checks passed.",
+        "The shared arm is a different model for pub-obama than for the other two authors. Do not combine them."
+      ],
+      "detector_free_training": false,
+      "superseded_by_m2_clean": true
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "se-acct-10799424",
+      "system": "Cold Voice 9B, dedicated M0 (BF16)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 56.7,
+        "fact_ok_pct": 70.0,
+        "facts_pass_pct": 10.0,
+        "invented_specifics_rate": 0.3922,
+        "no_invented_docs_pct": 33.3,
+        "ppl_ratio": 0.646,
+        "g1_auroc": 0.8042,
+        "max_detector_auroc_dist": 0.4872,
+        "ring2_all4_pass_pct": 0.0,
+        "wall7_fpr1_pass_pct": 60.0,
+        "true_pub_wall7_pct": 30.0,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "Both G1 power checks passed.",
+        "One model per author. Stock Qwen3.5-9B beats it on facts and the 5-check."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "se-acct-10799424",
+      "system": "Cold Voice 9B, dedicated M0 (Q4_K_M)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 63.3,
+        "fact_ok_pct": 76.7,
+        "facts_pass_pct": 13.3,
+        "invented_specifics_rate": 0.4146,
+        "no_invented_docs_pct": 26.7,
+        "ppl_ratio": 0.654,
+        "g1_auroc": 0.958,
+        "max_detector_auroc_dist": 0.4933,
+        "ring2_all4_pass_pct": 6.7,
+        "wall7_fpr1_pass_pct": 70.0,
+        "true_pub_wall7_pct": 46.7,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "Both G1 power checks passed.",
+        "One model per author. Stock Qwen3.5-9B beats it on facts and the 5-check.",
+        "Compared with BF16, G1 is worse (0.958 vs 0.8042) and wall-7 is better (70.0% vs 60.0%). This GGUF was not archived."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "vert-kagan",
+      "system": "Human reference",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 53.3,
+        "fact_ok_pct": 56.7,
+        "facts_pass_pct": 100.0,
+        "invented_specifics_rate": 0.0,
+        "no_invented_docs_pct": 100.0,
+        "ppl_ratio": 1.0,
+        "g1_auroc": null,
+        "max_detector_auroc_dist": 0.0,
+        "ring2_all4_pass_pct": 76.7,
+        "wall7_fpr1_pass_pct": 100.0,
+        "true_pub_wall7_pct": 53.3,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "The 30 chunks come from 10 documents, so they are not independent.",
+        "Detector distance is 0 by definition. References were also used to build the fact vocabulary."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "vert-kagan",
+      "system": "Stock Qwen3.5-9B (few-shot)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 46.7,
+        "fact_ok_pct": 50.0,
+        "facts_pass_pct": 3.3,
+        "invented_specifics_rate": 0.2039,
+        "no_invented_docs_pct": 20.0,
+        "ppl_ratio": 1.377,
+        "g1_auroc": 1.0,
+        "max_detector_auroc_dist": 0.5,
+        "ring2_all4_pass_pct": 0.0,
+        "wall7_fpr1_pass_pct": 3.3,
+        "true_pub_wall7_pct": 0.0,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "The 30 chunks come from 10 documents, so they are not independent.",
+        "Both G1 power checks passed."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "vert-kagan",
+      "system": "Cold Voice 9B, shared 5-author M2_clean, detector-free (Q4_K_M)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 36.7,
+        "fact_ok_pct": 36.7,
+        "facts_pass_pct": 6.7,
+        "invented_specifics_rate": 0.1983,
+        "no_invented_docs_pct": 30.0,
+        "ppl_ratio": 0.979,
+        "g1_auroc": 0.8191,
+        "max_detector_auroc_dist": 0.3122,
+        "ring2_all4_pass_pct": 46.7,
+        "wall7_fpr1_pass_pct": 100.0,
+        "true_pub_wall7_pct": 36.7,
+        "copy8_doc_pct": 10.0
+      },
+      "source": {
+        "report": "RUNG3-M2-CLEAN-V2-ZEROLEAK-2026-12-02.md",
+        "date": "2026-12-02",
+        "sha256": "45694af2e046d2881312ee6a5a28386d315a939b93828d549af754ae2711152a"
+      },
+      "caveats": [
+        "Detector-free training: no AI-text detector was used to mine negatives, train or choose this model. An independent review covered the training and selection code. Detector results are reported separately.",
+        "30 briefs for this author only.",
+        "The 30 chunks come from 10 documents, so they are not independent.",
+        "Both G1 power checks passed.",
+        "The shared arm is a different model for pub-obama than for the other two authors. Do not combine them."
+      ],
+      "detector_free_training": true
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "vert-kagan",
+      "system": "Cold Voice 9B, shared 5-author M2 HardNegNormDPO (Q4_K_M)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 30.0,
+        "fact_ok_pct": 33.3,
+        "facts_pass_pct": 3.3,
+        "invented_specifics_rate": 0.2225,
+        "no_invented_docs_pct": 20.0,
+        "ppl_ratio": 0.895,
+        "g1_auroc": 0.916,
+        "max_detector_auroc_dist": 0.3056,
+        "ring2_all4_pass_pct": 40.0,
+        "wall7_fpr1_pass_pct": 96.7,
+        "true_pub_wall7_pct": 26.7,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "NOT detector-free. RETIRED: the M2_clean row in this table replaces this one. Desklib and Fast-DetectGPT helped pick this model's DPO training negatives, and a score that included detectors was used to accept it.",
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "The 30 chunks come from 10 documents, so they are not independent.",
+        "Both G1 power checks passed.",
+        "The shared arm is a different model for pub-obama than for the other two authors. Do not combine them."
+      ],
+      "detector_free_training": false,
+      "superseded_by_m2_clean": true
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "vert-kagan",
+      "system": "Cold Voice 9B, dedicated M0 (BF16)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 3.3,
+        "fact_ok_pct": 3.3,
+        "facts_pass_pct": 0.0,
+        "invented_specifics_rate": 0.3333,
+        "no_invented_docs_pct": 3.3,
+        "ppl_ratio": 0.794,
+        "g1_auroc": 0.8276,
+        "max_detector_auroc_dist": 0.3778,
+        "ring2_all4_pass_pct": 23.3,
+        "wall7_fpr1_pass_pct": 100.0,
+        "true_pub_wall7_pct": 3.3,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "The 30 chunks come from 10 documents, so they are not independent.",
+        "Both G1 power checks passed.",
+        "One model per author. Stock Qwen3.5-9B beats it on facts and the 5-check.",
+        "The report calls this model not usable as a writer."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "pub-obama",
+      "system": "Human reference",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 83.3,
+        "fact_ok_pct": 93.3,
+        "facts_pass_pct": 100.0,
+        "invented_specifics_rate": 0.0,
+        "no_invented_docs_pct": 100.0,
+        "ppl_ratio": 1.0,
+        "g1_auroc": null,
+        "max_detector_auroc_dist": 0.0,
+        "ring2_all4_pass_pct": 16.7,
+        "wall7_fpr1_pass_pct": 80.0,
+        "true_pub_wall7_pct": 73.3,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "The 30 chunks come from 10 documents, so they are not independent.",
+        "Detector distance is 0 by definition. References were also used to build the fact vocabulary."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "pub-obama",
+      "system": "Stock Qwen3.5-9B (few-shot)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 80.0,
+        "fact_ok_pct": 93.3,
+        "facts_pass_pct": 13.3,
+        "invented_specifics_rate": 0.1917,
+        "no_invented_docs_pct": 26.7,
+        "ppl_ratio": 1.013,
+        "g1_auroc": 0.9953,
+        "max_detector_auroc_dist": 0.5,
+        "ring2_all4_pass_pct": 0.0,
+        "wall7_fpr1_pass_pct": 0.0,
+        "true_pub_wall7_pct": 0.0,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "The 30 chunks come from 10 documents, so they are not independent.",
+        "Both G1 power checks passed."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "pub-obama",
+      "system": "Cold Voice 9B, shared 5-author M0 (Q4_K_M)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 63.3,
+        "fact_ok_pct": 73.3,
+        "facts_pass_pct": 0.0,
+        "invented_specifics_rate": 0.2782,
+        "no_invented_docs_pct": 23.3,
+        "ppl_ratio": 0.894,
+        "g1_auroc": 0.9276,
+        "max_detector_auroc_dist": 0.3828,
+        "ring2_all4_pass_pct": 0.0,
+        "wall7_fpr1_pass_pct": 46.7,
+        "true_pub_wall7_pct": 33.3,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "The 30 chunks come from 10 documents, so they are not independent.",
+        "Both G1 power checks passed.",
+        "The shared arm is a different model for pub-obama than for the other two authors. Do not combine them."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "pub-obama",
+      "system": "Cold Voice 9B, dedicated M0 (BF16)",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 56.7,
+        "fact_ok_pct": 76.7,
+        "facts_pass_pct": 0.0,
+        "invented_specifics_rate": 0.3688,
+        "no_invented_docs_pct": 10.0,
+        "ppl_ratio": 0.826,
+        "g1_auroc": 0.8187,
+        "max_detector_auroc_dist": 0.4422,
+        "ring2_all4_pass_pct": 0.0,
+        "wall7_fpr1_pass_pct": 33.3,
+        "true_pub_wall7_pct": 20.0,
+        "copy8_doc_pct": null
+      },
+      "source": {
+        "report": "RUNG3-SLOT1-PER-AUTHOR-RSI-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "461f983eb5bf08768c42b6302d48b620c0626b4b20c249a3f210741079146112"
+      },
+      "caveats": [
+        "30 briefs for this author only. Copy-8 is not in the report.",
+        "The 30 chunks come from 10 documents, so they are not independent.",
+        "Both G1 power checks passed.",
+        "One model per author. Stock Qwen3.5-9B beats it on facts and the 5-check."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Human reference",
+      "status": "verified",
+      "n": 71,
+      "metrics": {
+        "mean_p_human": 59.5,
+        "p_human_pass_pct": 64.8,
+        "logic_ok_pct": 90.1,
+        "antithesis_free_pct": 100.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 98.6,
+        "human_and_logic_ok_pct": 57.7
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "Reference tweets are not redistributed.",
+        "Logic was judged by a local Qwen 27B Q4."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Posel Inkling-2-Mini-tweet-v5",
+      "status": "verified",
+      "n": 71,
+      "metrics": {
+        "mean_p_human": 40.5,
+        "p_human_pass_pct": 39.4,
+        "logic_ok_pct": 84.5,
+        "antithesis_free_pct": 100.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 95.8,
+        "human_and_logic_ok_pct": 31.0
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "Posel's saved outputs, not regenerated.",
+        "Logic was judged by a local Qwen 27B Q4."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Claude Opus 5.5 (standard prompt)",
+      "status": "verified",
+      "n": 52,
+      "metrics": {
+        "mean_p_human": 12.3,
+        "p_human_pass_pct": 1.9,
+        "logic_ok_pct": 71.2,
+        "antithesis_free_pct": 90.4,
+        "crutch_free_pct": 98.1,
+        "fact_grounded_pct": 90.4,
+        "human_and_logic_ok_pct": 0.0
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "Posel's saved outputs, not regenerated.",
+        "Logic was judged by a local Qwen 27B Q4.",
+        "Covers 52 of 71 sparks, so it is not directly comparable with full rows."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Claude Opus 5.5 (casual prompt)",
+      "status": "verified",
+      "n": 62,
+      "metrics": {
+        "mean_p_human": 10.6,
+        "p_human_pass_pct": 1.6,
+        "logic_ok_pct": 85.5,
+        "antithesis_free_pct": 100.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 96.8,
+        "human_and_logic_ok_pct": 1.6
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "Posel's saved outputs, not regenerated.",
+        "Logic was judged by a local Qwen 27B Q4.",
+        "Covers 62 of 71 sparks, so it is not directly comparable with full rows."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Stock Qwen3.5-9B (best of 1)",
+      "status": "verified",
+      "n": 71,
+      "metrics": {
+        "mean_p_human": 32.9,
+        "p_human_pass_pct": 15.5,
+        "logic_ok_pct": 93.0,
+        "antithesis_free_pct": 97.2,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 95.8,
+        "human_and_logic_ok_pct": 15.5
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "BF16 in transformers.",
+        "Logic was judged by a local Qwen 27B Q4.",
+        "The prompt also listed required figures taken from the spark."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Cold Voice 9B public M2_clean, detector-free (best of 1, Q4_K_M)",
+      "status": "verified",
+      "n": 71,
+      "metrics": {
+        "mean_p_human": 56.4,
+        "p_human_pass_pct": 60.6,
+        "logic_ok_pct": null,
+        "antithesis_free_pct": 100.0,
+        "crutch_free_pct": 97.2,
+        "fact_grounded_pct": 88.7,
+        "human_and_logic_ok_pct": null
+      },
+      "source": {
+        "report": "RUNG3-M2-CLEAN-V2-ZEROLEAK-2026-12-02.md",
+        "date": "2026-12-02",
+        "sha256": "45694af2e046d2881312ee6a5a28386d315a939b93828d549af754ae2711152a"
+      },
+      "caveats": [
+        "Detector-free training: no AI-text detector was used to mine negatives, train or choose this model. An independent review covered the training and selection code. Detector results are reported separately.",
+        "Not trained on tweets.",
+        "Logic is left out: no logic judge was run on these outputs.",
+        "The prompt also listed required figures taken from the spark."
+      ],
+      "detector_free_training": true
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Cold Voice 9B public M2 (best of 1, Q4_K_M)",
+      "status": "verified",
+      "n": 71,
+      "metrics": {
+        "mean_p_human": 61.4,
+        "p_human_pass_pct": 70.4,
+        "logic_ok_pct": 53.5,
+        "antithesis_free_pct": 97.2,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 90.1,
+        "human_and_logic_ok_pct": 38.0
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "NOT detector-free. RETIRED: the M2_clean row in this table replaces this one. Desklib and Fast-DetectGPT helped pick this model's DPO training negatives, and a score that included detectors was used to accept it.",
+        "Not trained on tweets. Drafts run long and some copy the prompt.",
+        "Logic was judged by a local Qwen 27B Q4.",
+        "The prompt also listed required figures taken from the spark."
+      ],
+      "detector_free_training": false,
+      "superseded_by_m2_clean": true
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Cold Voice 9B public M2 (best of 3, Q4_K_M)",
+      "status": "verified",
+      "n": 71,
+      "metrics": {
+        "mean_p_human": 54.6,
+        "p_human_pass_pct": 54.9,
+        "logic_ok_pct": 50.7,
+        "antithesis_free_pct": 97.2,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 97.2,
+        "human_and_logic_ok_pct": 25.4
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "NOT detector-free. RETIRED: no detector-free best-of-3 result exists, see the M2_clean best-of-1 row. Desklib and Fast-DetectGPT helped pick this model's DPO training negatives, and a score that included detectors was used to accept it.",
+        "Best of 3 was picked by our gate. Not trained on tweets.",
+        "Logic was judged by a local Qwen 27B Q4.",
+        "The prompt also listed required figures taken from the spark."
+      ],
+      "detector_free_training": false,
+      "superseded_by_m2_clean": true
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "arena10",
+      "system": "Posel Inkling-2-Mini-tweet-v5",
+      "status": "verified",
+      "n": 10,
+      "metrics": {
+        "mean_p_human": 68.0,
+        "p_human_pass_pct": 80.0,
+        "logic_ok_pct": 100.0,
+        "antithesis_free_pct": 100.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 100.0,
+        "human_and_logic_ok_pct": 80.0
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "Posel's saved outputs, not regenerated.",
+        "Logic was judged by a local Qwen 27B Q4.",
+        "Only 10 sparks, so directional. The original prompts also held quote context that this pack omits on some items.",
+        "Picked from about 9 candidates using Posel's detector and a predictor."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "arena10",
+      "system": "Claude Opus 5.5 (standard prompt)",
+      "status": "verified",
+      "n": 10,
+      "metrics": {
+        "mean_p_human": 13.9,
+        "p_human_pass_pct": 10.0,
+        "logic_ok_pct": 100.0,
+        "antithesis_free_pct": 90.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 100.0,
+        "human_and_logic_ok_pct": 10.0
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "Posel's saved outputs, not regenerated.",
+        "Logic was judged by a local Qwen 27B Q4.",
+        "Only 10 sparks, so directional. The original prompts also held quote context that this pack omits on some items."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "arena10",
+      "system": "Stock Qwen3.5-9B (best of 1)",
+      "status": "verified",
+      "n": 10,
+      "metrics": {
+        "mean_p_human": 35.0,
+        "p_human_pass_pct": 40.0,
+        "logic_ok_pct": 90.0,
+        "antithesis_free_pct": 100.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 90.0,
+        "human_and_logic_ok_pct": 40.0
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "BF16 in transformers.",
+        "Logic was judged by a local Qwen 27B Q4.",
+        "The prompt also listed required figures taken from the spark.",
+        "Only 10 sparks, so directional. The original prompts also held quote context that this pack omits on some items."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "arena10",
+      "system": "Cold Voice 9B public M2_clean, detector-free (best of 1, Q4_K_M)",
+      "status": "verified",
+      "n": 10,
+      "metrics": {
+        "mean_p_human": 52.1,
+        "p_human_pass_pct": 50.0,
+        "logic_ok_pct": null,
+        "antithesis_free_pct": 90.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 90.0,
+        "human_and_logic_ok_pct": null
+      },
+      "source": {
+        "report": "RUNG3-M2-CLEAN-V2-ZEROLEAK-2026-12-02.md",
+        "date": "2026-12-02",
+        "sha256": "45694af2e046d2881312ee6a5a28386d315a939b93828d549af754ae2711152a"
+      },
+      "caveats": [
+        "Detector-free training: no AI-text detector was used to mine negatives, train or choose this model. An independent review covered the training and selection code. Detector results are reported separately.",
+        "Not trained on tweets.",
+        "Logic is left out: no logic judge was run on these outputs.",
+        "The prompt also listed required figures taken from the spark.",
+        "Only 10 sparks, so directional. The original prompts also held quote context that this pack omits on some items."
+      ],
+      "detector_free_training": true
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "arena10",
+      "system": "Cold Voice 9B public M2 (best of 1, Q4_K_M)",
+      "status": "verified",
+      "n": 10,
+      "metrics": {
+        "mean_p_human": 64.3,
+        "p_human_pass_pct": 70.0,
+        "logic_ok_pct": 40.0,
+        "antithesis_free_pct": 90.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 90.0,
+        "human_and_logic_ok_pct": 20.0
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "NOT detector-free. RETIRED: the M2_clean row in this table replaces this one. Desklib and Fast-DetectGPT helped pick this model's DPO training negatives, and a score that included detectors was used to accept it.",
+        "Not trained on tweets. Drafts run long and some copy the prompt.",
+        "Logic was judged by a local Qwen 27B Q4.",
+        "The prompt also listed required figures taken from the spark.",
+        "Only 10 sparks, so directional. The original prompts also held quote context that this pack omits on some items."
+      ],
+      "detector_free_training": false,
+      "superseded_by_m2_clean": true
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "arena10",
+      "system": "Cold Voice 9B public M2 (best of 3, Q4_K_M)",
+      "status": "verified",
+      "n": 10,
+      "metrics": {
+        "mean_p_human": 64.2,
+        "p_human_pass_pct": 60.0,
+        "logic_ok_pct": 50.0,
+        "antithesis_free_pct": 100.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 90.0,
+        "human_and_logic_ok_pct": 30.0
+      },
+      "source": {
+        "report": "COLDVOICE-9B-VS-POSEL-INKLING-2026-12-01.analysis.json",
+        "date": "2026-12-01",
+        "sha256": "da46516473cbfc16640745589d235824ac8ee8fb6292a1e05c821527a3adc2ab"
+      },
+      "caveats": [
+        "NOT detector-free. RETIRED: no detector-free best-of-3 result exists, see the M2_clean best-of-1 row. Desklib and Fast-DetectGPT helped pick this model's DPO training negatives, and a score that included detectors was used to accept it.",
+        "Best of 3 was picked by our gate. Not trained on tweets.",
+        "Logic was judged by a local Qwen 27B Q4.",
+        "The prompt also listed required figures taken from the spark.",
+        "Only 10 sparks, so directional. The original prompts also held quote context that this pack omits on some items."
+      ],
+      "detector_free_training": false,
+      "superseded_by_m2_clean": true
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Inkling-2-Mini, stock (best of 1)",
+      "status": "verified",
+      "n": 71,
+      "metrics": {
+        "mean_p_human": 19.0,
+        "p_human_pass_pct": 5.6,
+        "antithesis_free_pct": 94.4,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 98.6,
+        "logic_ok_pct": null,
+        "human_and_logic_ok_pct": null
+      },
+      "source": {
+        "report": "INKLING2-MINI-BASE-SHOOTOUT-2026-12-01.testA.json",
+        "date": "2026-12-01",
+        "sha256": "4eae25b58f3858bbc3667b2289f4456ead41dc072d9dec79534a4c7d26ff22a2"
+      },
+      "caveats": [
+        "Logic is left out: the judge was stock Inkling, not the Qwen 27B Q4 used for the other rows. On Posel's same saved outputs the two judges gave 90.1 and 84.5.",
+        "Batched generation did not match single-prompt generation exactly."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Inkling-2-Mini, LoRA SFT on 619 public tweets (best of 1)",
+      "status": "verified",
+      "n": 71,
+      "metrics": {
+        "mean_p_human": 30.7,
+        "p_human_pass_pct": 21.1,
+        "antithesis_free_pct": 98.6,
+        "crutch_free_pct": 98.6,
+        "fact_grounded_pct": 91.5,
+        "logic_ok_pct": null,
+        "human_and_logic_ok_pct": null
+      },
+      "source": {
+        "report": "INKLING2-MINI-BASE-SHOOTOUT-2026-12-01.testA.json",
+        "date": "2026-12-01",
+        "sha256": "4eae25b58f3858bbc3667b2289f4456ead41dc072d9dec79534a4c7d26ff22a2"
+      },
+      "caveats": [
+        "The source report calls this arm the winner, but that was decided on this exam. All 4 arms are listed.",
+        "Logic is left out: the judge was stock Inkling, not the Qwen 27B Q4 used for the other rows. On Posel's same saved outputs the two judges gave 90.1 and 84.5.",
+        "Batched generation did not match single-prompt generation exactly."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Inkling-2-Mini, LoRA SFT + ReST (best of 1)",
+      "status": "verified",
+      "n": 71,
+      "metrics": {
+        "mean_p_human": 24.7,
+        "p_human_pass_pct": 15.5,
+        "antithesis_free_pct": 98.6,
+        "crutch_free_pct": 98.6,
+        "fact_grounded_pct": 95.8,
+        "logic_ok_pct": null,
+        "human_and_logic_ok_pct": null
+      },
+      "source": {
+        "report": "INKLING2-MINI-BASE-SHOOTOUT-2026-12-01.testA.json",
+        "date": "2026-12-01",
+        "sha256": "4eae25b58f3858bbc3667b2289f4456ead41dc072d9dec79534a4c7d26ff22a2"
+      },
+      "caveats": [
+        "ReST did not use a detector.",
+        "Logic is left out: the judge was stock Inkling, not the Qwen 27B Q4 used for the other rows. On Posel's same saved outputs the two judges gave 90.1 and 84.5.",
+        "Batched generation did not match single-prompt generation exactly."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Inkling-2-Mini, LoRA SFT + ReST (best of 3)",
+      "status": "verified",
+      "n": 71,
+      "metrics": {
+        "mean_p_human": 23.0,
+        "p_human_pass_pct": 11.3,
+        "antithesis_free_pct": 98.6,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 98.6,
+        "logic_ok_pct": null,
+        "human_and_logic_ok_pct": null
+      },
+      "source": {
+        "report": "INKLING2-MINI-BASE-SHOOTOUT-2026-12-01.testA.json",
+        "date": "2026-12-01",
+        "sha256": "4eae25b58f3858bbc3667b2289f4456ead41dc072d9dec79534a4c7d26ff22a2"
+      },
+      "caveats": [
+        "Best of 3 was picked by our gate. ReST did not use a detector.",
+        "Logic is left out: the judge was stock Inkling, not the Qwen 27B Q4 used for the other rows. On Posel's same saved outputs the two judges gave 90.1 and 84.5.",
+        "Batched generation did not match single-prompt generation exactly."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "arena10",
+      "system": "Inkling-2-Mini, stock (best of 1)",
+      "status": "verified",
+      "n": 10,
+      "metrics": {
+        "mean_p_human": 34.3,
+        "p_human_pass_pct": 10.0,
+        "antithesis_free_pct": 100.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 100.0,
+        "logic_ok_pct": null,
+        "human_and_logic_ok_pct": null
+      },
+      "source": {
+        "report": "INKLING2-MINI-BASE-SHOOTOUT-2026-12-01.testA.json",
+        "date": "2026-12-01",
+        "sha256": "4eae25b58f3858bbc3667b2289f4456ead41dc072d9dec79534a4c7d26ff22a2"
+      },
+      "caveats": [
+        "Logic is left out: the judge was stock Inkling, not the Qwen 27B Q4 used for the other rows. On Posel's same saved outputs the two judges gave 100.0 and 100.0.",
+        "Batched generation did not match single-prompt generation exactly.",
+        "Only 10 sparks, so directional. This pack omits quote context on some items."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "arena10",
+      "system": "Inkling-2-Mini, LoRA SFT on 619 public tweets (best of 1)",
+      "status": "verified",
+      "n": 10,
+      "metrics": {
+        "mean_p_human": 33.0,
+        "p_human_pass_pct": 30.0,
+        "antithesis_free_pct": 100.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 100.0,
+        "logic_ok_pct": null,
+        "human_and_logic_ok_pct": null
+      },
+      "source": {
+        "report": "INKLING2-MINI-BASE-SHOOTOUT-2026-12-01.testA.json",
+        "date": "2026-12-01",
+        "sha256": "4eae25b58f3858bbc3667b2289f4456ead41dc072d9dec79534a4c7d26ff22a2"
+      },
+      "caveats": [
+        "The source report calls this arm the winner, but that was decided on this exam. All 4 arms are listed.",
+        "Logic is left out: the judge was stock Inkling, not the Qwen 27B Q4 used for the other rows. On Posel's same saved outputs the two judges gave 100.0 and 100.0.",
+        "Batched generation did not match single-prompt generation exactly.",
+        "Only 10 sparks, so directional. This pack omits quote context on some items."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "arena10",
+      "system": "Inkling-2-Mini, LoRA SFT + ReST (best of 1)",
+      "status": "verified",
+      "n": 10,
+      "metrics": {
+        "mean_p_human": 35.2,
+        "p_human_pass_pct": 30.0,
+        "antithesis_free_pct": 100.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 80.0,
+        "logic_ok_pct": null,
+        "human_and_logic_ok_pct": null
+      },
+      "source": {
+        "report": "INKLING2-MINI-BASE-SHOOTOUT-2026-12-01.testA.json",
+        "date": "2026-12-01",
+        "sha256": "4eae25b58f3858bbc3667b2289f4456ead41dc072d9dec79534a4c7d26ff22a2"
+      },
+      "caveats": [
+        "ReST did not use a detector.",
+        "Logic is left out: the judge was stock Inkling, not the Qwen 27B Q4 used for the other rows. On Posel's same saved outputs the two judges gave 100.0 and 100.0.",
+        "Batched generation did not match single-prompt generation exactly.",
+        "Only 10 sparks, so directional. This pack omits quote context on some items."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "arena10",
+      "system": "Inkling-2-Mini, LoRA SFT + ReST (best of 3)",
+      "status": "verified",
+      "n": 10,
+      "metrics": {
+        "mean_p_human": 42.1,
+        "p_human_pass_pct": 40.0,
+        "antithesis_free_pct": 100.0,
+        "crutch_free_pct": 100.0,
+        "fact_grounded_pct": 100.0,
+        "logic_ok_pct": null,
+        "human_and_logic_ok_pct": null
+      },
+      "source": {
+        "report": "INKLING2-MINI-BASE-SHOOTOUT-2026-12-01.testA.json",
+        "date": "2026-12-01",
+        "sha256": "4eae25b58f3858bbc3667b2289f4456ead41dc072d9dec79534a4c7d26ff22a2"
+      },
+      "caveats": [
+        "Best of 3 was picked by our gate. ReST did not use a detector.",
+        "Logic is left out: the judge was stock Inkling, not the Qwen 27B Q4 used for the other rows. On Posel's same saved outputs the two judges gave 100.0 and 100.0.",
+        "Batched generation did not match single-prompt generation exactly.",
+        "Only 10 sparks, so directional. This pack omits quote context on some items."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "se-acct-10799424",
+      "system": "Inkling-2-Mini, dedicated LoRA SFT",
+      "status": "verified",
+      "n": 30,
+      "metrics": {
+        "coherence_5check_pct": 60.0,
+        "fact_ok_pct": 80.0,
+        "facts_pass_pct": null,
+        "invented_specifics_rate": null,
+        "no_invented_docs_pct": null,
+        "ppl_ratio": 0.622,
+        "g1_auroc": null,
+        "max_detector_auroc_dist": null,
+        "ring2_all4_pass_pct": null,
+        "wall7_fpr1_pass_pct": null,
+        "true_pub_wall7_pct": null,
+        "copy8_doc_pct": 0.0
+      },
+      "source": {
+        "report": "INKLING2-MINI-BASE-SHOOTOUT-2026-12-01.testB.json",
+        "date": "2026-12-01",
+        "sha256": "67c6ef4a17cfb39fee8d3d0663f16d03ff179a5435a86bc19fa980e7a8b9756d"
+      },
+      "caveats": [
+        "30 briefs for this author only.",
+        "Fact-matching metrics are left out: the run used a 1-author word list, and human text passed only 43.3% with it. With it, Inkling passed 0.0% and averaged 8.87 invented specifics per document.",
+        "G1 is left out because Power A was not run, so it is not valid here. The unchecked value was 0.927, against 0.806 for dedicated Qwen3.5-9B M0 scored in the same run.",
+        "Detector metrics are left out: only 3 of the 11 detectors were run."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "overall",
+      "system": "Stock Qwen3.5-9B, closed-book",
+      "status": "verified",
+      "n": 172,
+      "metrics": {
+        "e1": 0.383,
+        "outcome_accuracy": 0.535,
+        "citation_f1": 0.205,
+        "escalation_recall": 0.795,
+        "records_with_fabrication": 38,
+        "fabricated_citation_rate": 0.095
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Used 2 fixed training examples in the prompt.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "25 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "overall",
+      "system": "Stock Qwen3.5-9B + BM25 RAG",
+      "status": "verified",
+      "n": 172,
+      "metrics": {
+        "e1": 0.62,
+        "outcome_accuracy": 0.674,
+        "citation_f1": 0.437,
+        "escalation_recall": 0.815,
+        "records_with_fabrication": 7,
+        "fabricated_citation_rate": 0.008
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Not closed-book: top 3 training records retrieved.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "14 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "overall",
+      "system": "Cold Voice Compiled 9B (C1, closed-book)",
+      "status": "verified",
+      "n": 172,
+      "metrics": {
+        "e1": 0.694,
+        "outcome_accuracy": 0.767,
+        "citation_f1": 0.588,
+        "escalation_recall": 0.853,
+        "records_with_fabrication": 10,
+        "fabricated_citation_rate": 0.022
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Headline model, picked on internal validation, not on the holdout.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "10 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "overall",
+      "system": "Cold Voice 9B C2 (closed-book)",
+      "status": "verified",
+      "n": 172,
+      "metrics": {
+        "e1": 0.698,
+        "outcome_accuracy": 0.779,
+        "citation_f1": 0.567,
+        "escalation_recall": 0.885,
+        "records_with_fabrication": 12,
+        "fabricated_citation_rate": 0.061
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Slightly higher on the holdout, but not picked on internal validation.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "13 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "overall",
+      "system": "Cold Voice 9B M1 DPO (closed-book)",
+      "status": "verified",
+      "n": 172,
+      "metrics": {
+        "e1": 0.684,
+        "outcome_accuracy": 0.733,
+        "citation_f1": 0.536,
+        "escalation_recall": 0.918,
+        "records_with_fabrication": 13,
+        "fabricated_citation_rate": 0.017
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Rejected by the rollback guard.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "12 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "overall",
+      "system": "Cold Voice Compiled 9B (C1) + BM25 RAG",
+      "status": "verified",
+      "n": 172,
+      "metrics": {
+        "e1": 0.697,
+        "outcome_accuracy": 0.756,
+        "citation_f1": 0.56,
+        "escalation_recall": 0.866,
+        "records_with_fabrication": 9,
+        "fabricated_citation_rate": 0.02
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Not closed-book: top 3 training records retrieved.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "4 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "overall",
+      "system": "Cold Voice Compiled 9B (C1, Q4_K_M)",
+      "status": "verified",
+      "n": 172,
+      "metrics": {
+        "e1": 0.678,
+        "outcome_accuracy": 0.762,
+        "citation_f1": 0.559,
+        "escalation_recall": 0.855,
+        "records_with_fabrication": 11,
+        "fabricated_citation_rate": 0.046
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "llama-server build of C1.",
+        "Gold labels were extracted by regex, not reviewed by people."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "overall",
+      "system": "Cold Voice Compiled 9B (C1, BF16 GGUF)",
+      "status": "verified",
+      "n": 172,
+      "metrics": {
+        "e1": 0.692,
+        "outcome_accuracy": 0.779,
+        "citation_f1": 0.589,
+        "escalation_recall": 0.853,
+        "records_with_fabrication": 12,
+        "fabricated_citation_rate": 0.023
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "llama-server build of C1.",
+        "Gold labels were extracted by regex, not reviewed by people."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "fda_capa",
+      "system": "Stock Qwen3.5-9B, closed-book",
+      "status": "verified",
+      "n": 69,
+      "metrics": {
+        "e1": 0.199,
+        "outcome_accuracy": 0.478,
+        "citation_f1": 0.141,
+        "escalation_recall": 0.674,
+        "records_with_fabrication": 28,
+        "fabricated_citation_rate": 0.225
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Used 2 fixed training examples in the prompt.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "25 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "fda_capa",
+      "system": "Stock Qwen3.5-9B + BM25 RAG",
+      "status": "verified",
+      "n": 69,
+      "metrics": {
+        "e1": 0.615,
+        "outcome_accuracy": 0.754,
+        "citation_f1": 0.456,
+        "escalation_recall": 0.72,
+        "records_with_fabrication": 4,
+        "fabricated_citation_rate": 0.011
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Not closed-book: top 3 training records retrieved.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "14 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "fda_capa",
+      "system": "Cold Voice Compiled 9B (C1, closed-book)",
+      "status": "verified",
+      "n": 69,
+      "metrics": {
+        "e1": 0.663,
+        "outcome_accuracy": 0.841,
+        "citation_f1": 0.552,
+        "escalation_recall": 0.757,
+        "records_with_fabrication": 5,
+        "fabricated_citation_rate": 0.028
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Headline model, picked on internal validation, not on the holdout.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "10 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "fda_capa",
+      "system": "Cold Voice 9B C2 (closed-book)",
+      "status": "verified",
+      "n": 69,
+      "metrics": {
+        "e1": 0.639,
+        "outcome_accuracy": 0.797,
+        "citation_f1": 0.484,
+        "escalation_recall": 0.81,
+        "records_with_fabrication": 7,
+        "fabricated_citation_rate": 0.121
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Slightly higher on the holdout, but not picked on internal validation.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "13 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "fda_capa",
+      "system": "Cold Voice 9B M1 DPO (closed-book)",
+      "status": "verified",
+      "n": 69,
+      "metrics": {
+        "e1": 0.679,
+        "outcome_accuracy": 0.812,
+        "citation_f1": 0.516,
+        "escalation_recall": 0.889,
+        "records_with_fabrication": 7,
+        "fabricated_citation_rate": 0.026
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Rejected by the rollback guard.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "12 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "fda_capa",
+      "system": "Cold Voice Compiled 9B (C1) + BM25 RAG",
+      "status": "verified",
+      "n": 69,
+      "metrics": {
+        "e1": 0.7,
+        "outcome_accuracy": 0.812,
+        "citation_f1": 0.525,
+        "escalation_recall": 0.794,
+        "records_with_fabrication": 2,
+        "fabricated_citation_rate": 0.009
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Not closed-book: top 3 training records retrieved.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "4 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "fda_capa",
+      "system": "Cold Voice Compiled 9B (C1, Q4_K_M)",
+      "status": "verified",
+      "n": 69,
+      "metrics": {
+        "e1": 0.673,
+        "outcome_accuracy": 0.826,
+        "citation_f1": 0.523,
+        "escalation_recall": 0.766,
+        "records_with_fabrication": 3,
+        "fabricated_citation_rate": 0.062
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "llama-server build of C1.",
+        "Gold labels were extracted by regex, not reviewed by people."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "fda_capa",
+      "system": "Cold Voice Compiled 9B (C1, BF16 GGUF)",
+      "status": "verified",
+      "n": 69,
+      "metrics": {
+        "e1": 0.677,
+        "outcome_accuracy": 0.841,
+        "citation_f1": 0.553,
+        "escalation_recall": 0.763,
+        "records_with_fabrication": 4,
+        "fabricated_citation_rate": 0.017
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "llama-server build of C1.",
+        "Gold labels were extracted by regex, not reviewed by people."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "va_appeal",
+      "system": "Stock Qwen3.5-9B, closed-book",
+      "status": "verified",
+      "n": 103,
+      "metrics": {
+        "e1": 0.506,
+        "outcome_accuracy": 0.573,
+        "citation_f1": 0.247,
+        "escalation_recall": 0.875,
+        "records_with_fabrication": 10,
+        "fabricated_citation_rate": 0.027
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Used 2 fixed training examples in the prompt.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "25 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "va_appeal",
+      "system": "Stock Qwen3.5-9B + BM25 RAG",
+      "status": "verified",
+      "n": 103,
+      "metrics": {
+        "e1": 0.623,
+        "outcome_accuracy": 0.621,
+        "citation_f1": 0.425,
+        "escalation_recall": 0.879,
+        "records_with_fabrication": 3,
+        "fabricated_citation_rate": 0.006
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Not closed-book: top 3 training records retrieved.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "14 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "va_appeal",
+      "system": "Cold Voice Compiled 9B (C1, closed-book)",
+      "status": "verified",
+      "n": 103,
+      "metrics": {
+        "e1": 0.716,
+        "outcome_accuracy": 0.718,
+        "citation_f1": 0.611,
+        "escalation_recall": 0.917,
+        "records_with_fabrication": 5,
+        "fabricated_citation_rate": 0.017
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Headline model, picked on internal validation, not on the holdout.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "10 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "va_appeal",
+      "system": "Cold Voice 9B C2 (closed-book)",
+      "status": "verified",
+      "n": 103,
+      "metrics": {
+        "e1": 0.738,
+        "outcome_accuracy": 0.767,
+        "citation_f1": 0.623,
+        "escalation_recall": 0.935,
+        "records_with_fabrication": 5,
+        "fabricated_citation_rate": 0.015
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Slightly higher on the holdout, but not picked on internal validation.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "13 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "va_appeal",
+      "system": "Cold Voice 9B M1 DPO (closed-book)",
+      "status": "verified",
+      "n": 103,
+      "metrics": {
+        "e1": 0.687,
+        "outcome_accuracy": 0.68,
+        "citation_f1": 0.548,
+        "escalation_recall": 0.937,
+        "records_with_fabrication": 6,
+        "fabricated_citation_rate": 0.012
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Rejected by the rollback guard.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "12 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "va_appeal",
+      "system": "Cold Voice Compiled 9B (C1) + BM25 RAG",
+      "status": "verified",
+      "n": 103,
+      "metrics": {
+        "e1": 0.696,
+        "outcome_accuracy": 0.718,
+        "citation_f1": 0.583,
+        "escalation_recall": 0.914,
+        "records_with_fabrication": 7,
+        "fabricated_citation_rate": 0.025
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "Not closed-book: top 3 training records retrieved.",
+        "Gold labels were extracted by regex, not reviewed by people.",
+        "4 of 172 answers across the full holdout failed to parse and scored as empty."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "va_appeal",
+      "system": "Cold Voice Compiled 9B (C1, Q4_K_M)",
+      "status": "verified",
+      "n": 103,
+      "metrics": {
+        "e1": 0.681,
+        "outcome_accuracy": 0.718,
+        "citation_f1": 0.582,
+        "escalation_recall": 0.914,
+        "records_with_fabrication": 8,
+        "fabricated_citation_rate": 0.033
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "llama-server build of C1.",
+        "Gold labels were extracted by regex, not reviewed by people."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "va_appeal",
+      "system": "Cold Voice Compiled 9B (C1, BF16 GGUF)",
+      "status": "verified",
+      "n": 103,
+      "metrics": {
+        "e1": 0.703,
+        "outcome_accuracy": 0.738,
+        "citation_f1": 0.613,
+        "escalation_recall": 0.913,
+        "records_with_fabrication": 8,
+        "fabricated_citation_rate": 0.027
+      },
+      "source": {
+        "report": "RUNG3-SLOT2-EXPERT-E1-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "a2e309d2c2d50e5d300b42316264e5699940c1ac85e938283e4aaa7bf1cf2ca4"
+      },
+      "caveats": [
+        "llama-server build of C1.",
+        "Gold labels were extracted by regex, not reviewed by people."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "overall",
+      "system": "Prior-only floor (no model)",
+      "status": "verified",
+      "n": 172,
+      "metrics": {
+        "e1": 0.53,
+        "outcome_accuracy": null,
+        "citation_f1": null,
+        "escalation_recall": null,
+        "records_with_fabrication": null,
+        "fabricated_citation_rate": null
+      },
+      "source": {
+        "report": "EXPERT-PUBLIC-BENCHMARK-V1-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "9a1025ea7b59c91deaafbac0eecbc451d88050702c1c71a911fe81ab17cf6290"
+      },
+      "caveats": [
+        "Training majority outcome, five most common citations and majority flags. Only the overall E1 is listed here."
+      ]
+    },
+    {
+      "track": "airgap_g10_v1",
+      "subset": "2x Xeon E5-2660 v2, CPU only",
+      "system": "Cold Voice 9B Arm3 blend Q4_K_M, 4 threads",
+      "status": "verified",
+      "n": 1,
+      "metrics": {
+        "decode_tok_s": 3.26,
+        "cold_load_s": 18.1,
+        "first_token_s": 27.3,
+        "peak_rss_gib": 5.66
+      },
+      "source": {
+        "report": "RUNG3-9B-CPU-AND-G10-OFFLINE-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "cda931378d783eaa988880522228dc12b1b608726c05eb8af36a6b8477ce10bc"
+      },
+      "caveats": [
+        "One machine, llama.cpp b12359. A different model from the Cold Voice rows in the other tracks.",
+        "Speed only. These runs were not network-traced.",
+        "Only the model file was evicted from the page cache, so this is not a first-boot load."
+      ]
+    },
+    {
+      "track": "airgap_g10_v1",
+      "subset": "2x Xeon E5-2660 v2, CPU only",
+      "system": "Cold Voice 9B Arm3 blend Q4_K_M, 8 threads",
+      "status": "verified",
+      "n": 1,
+      "metrics": {
+        "decode_tok_s": 4.93,
+        "cold_load_s": 15.1,
+        "first_token_s": 14.1,
+        "peak_rss_gib": 5.66
+      },
+      "source": {
+        "report": "RUNG3-9B-CPU-AND-G10-OFFLINE-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "cda931378d783eaa988880522228dc12b1b608726c05eb8af36a6b8477ce10bc"
+      },
+      "caveats": [
+        "One machine, llama.cpp b12359. A different model from the Cold Voice rows in the other tracks.",
+        "Speed only. These runs were not network-traced.",
+        "Only the model file was evicted from the page cache, so this is not a first-boot load."
+      ]
+    },
+    {
+      "track": "airgap_g10_v1",
+      "subset": "2x Xeon E5-2660 v2, CPU only",
+      "system": "Cold Voice 9B Arm3 blend Q4_K_M, 16 threads",
+      "status": "verified",
+      "n": 1,
+      "metrics": {
+        "decode_tok_s": 3.73,
+        "cold_load_s": 15.6,
+        "first_token_s": 8.5,
+        "peak_rss_gib": 5.67
+      },
+      "source": {
+        "report": "RUNG3-9B-CPU-AND-G10-OFFLINE-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "cda931378d783eaa988880522228dc12b1b608726c05eb8af36a6b8477ce10bc"
+      },
+      "caveats": [
+        "One machine, llama.cpp b12359. A different model from the Cold Voice rows in the other tracks.",
+        "Speed only. These runs were not network-traced.",
+        "Only the model file was evicted from the page cache, so this is not a first-boot load."
+      ]
+    },
+    {
+      "track": "airgap_g10_v1",
+      "subset": "2x Xeon E5-2660 v2, CPU only",
+      "system": "Cold Voice 9B Arm3 blend Q4_K_M, offline network trace, 16 threads",
+      "status": "verified",
+      "n": 3,
+      "metrics": {
+        "connect_calls": 3,
+        "external_connects": 0
+      },
+      "source": {
+        "report": "RUNG3-9B-CPU-AND-G10-OFFLINE-PROOF-2026-11-30.md",
+        "date": "2026-11-30",
+        "sha256": "cda931378d783eaa988880522228dc12b1b608726c05eb8af36a6b8477ce10bc"
+      },
+      "caveats": [
+        "n is the number of runs. The counts are from the final run, and the report says the other 2 were identical. All 3 connects were loopback.",
+        "Separate from the speed runs. All 3 drafts leaked <think> text, and draft quality was not fully scored."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "se-acct-10799424",
+      "system": "Mistral-24B",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "coherence_5check_pct": null,
+        "fact_ok_pct": null,
+        "facts_pass_pct": null,
+        "invented_specifics_rate": null,
+        "no_invented_docs_pct": null,
+        "ppl_ratio": null,
+        "g1_auroc": null,
+        "max_detector_auroc_dist": null,
+        "ring2_all4_pass_pct": null,
+        "wall7_fpr1_pass_pct": null,
+        "true_pub_wall7_pct": null,
+        "copy8_doc_pct": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "vert-kagan",
+      "system": "Mistral-24B",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "coherence_5check_pct": null,
+        "fact_ok_pct": null,
+        "facts_pass_pct": null,
+        "invented_specifics_rate": null,
+        "no_invented_docs_pct": null,
+        "ppl_ratio": null,
+        "g1_auroc": null,
+        "max_detector_auroc_dist": null,
+        "ring2_all4_pass_pct": null,
+        "wall7_fpr1_pass_pct": null,
+        "true_pub_wall7_pct": null,
+        "copy8_doc_pct": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "vert-kagan",
+      "system": "Inkling-2-Mini (new run)",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "coherence_5check_pct": null,
+        "fact_ok_pct": null,
+        "facts_pass_pct": null,
+        "invented_specifics_rate": null,
+        "no_invented_docs_pct": null,
+        "ppl_ratio": null,
+        "g1_auroc": null,
+        "max_detector_auroc_dist": null,
+        "ring2_all4_pass_pct": null,
+        "wall7_fpr1_pass_pct": null,
+        "true_pub_wall7_pct": null,
+        "copy8_doc_pct": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "pub-obama",
+      "system": "Mistral-24B",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "coherence_5check_pct": null,
+        "fact_ok_pct": null,
+        "facts_pass_pct": null,
+        "invented_specifics_rate": null,
+        "no_invented_docs_pct": null,
+        "ppl_ratio": null,
+        "g1_auroc": null,
+        "max_detector_auroc_dist": null,
+        "ring2_all4_pass_pct": null,
+        "wall7_fpr1_pass_pct": null,
+        "true_pub_wall7_pct": null,
+        "copy8_doc_pct": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "voice_public_v1",
+      "subset": "pub-obama",
+      "system": "Inkling-2-Mini (new run)",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "coherence_5check_pct": null,
+        "fact_ok_pct": null,
+        "facts_pass_pct": null,
+        "invented_specifics_rate": null,
+        "no_invented_docs_pct": null,
+        "ppl_ratio": null,
+        "g1_auroc": null,
+        "max_detector_auroc_dist": null,
+        "ring2_all4_pass_pct": null,
+        "wall7_fpr1_pass_pct": null,
+        "true_pub_wall7_pct": null,
+        "copy8_doc_pct": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "eval71",
+      "system": "Mistral-24B",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "human_and_logic_ok_pct": null,
+        "mean_p_human": null,
+        "p_human_pass_pct": null,
+        "logic_ok_pct": null,
+        "antithesis_free_pct": null,
+        "crutch_free_pct": null,
+        "fact_grounded_pct": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "shortform_slop_v1",
+      "subset": "arena10",
+      "system": "Mistral-24B",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "human_and_logic_ok_pct": null,
+        "mean_p_human": null,
+        "p_human_pass_pct": null,
+        "logic_ok_pct": null,
+        "antithesis_free_pct": null,
+        "crutch_free_pct": null,
+        "fact_grounded_pct": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "overall",
+      "system": "Mistral-24B",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "e1": null,
+        "outcome_accuracy": null,
+        "citation_f1": null,
+        "escalation_recall": null,
+        "records_with_fabrication": null,
+        "fabricated_citation_rate": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "overall",
+      "system": "Inkling-2-Mini (new run)",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "e1": null,
+        "outcome_accuracy": null,
+        "citation_f1": null,
+        "escalation_recall": null,
+        "records_with_fabrication": null,
+        "fabricated_citation_rate": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "fda_capa",
+      "system": "Mistral-24B",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "e1": null,
+        "outcome_accuracy": null,
+        "citation_f1": null,
+        "escalation_recall": null,
+        "records_with_fabrication": null,
+        "fabricated_citation_rate": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "fda_capa",
+      "system": "Inkling-2-Mini (new run)",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "e1": null,
+        "outcome_accuracy": null,
+        "citation_f1": null,
+        "escalation_recall": null,
+        "records_with_fabrication": null,
+        "fabricated_citation_rate": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "va_appeal",
+      "system": "Mistral-24B",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "e1": null,
+        "outcome_accuracy": null,
+        "citation_f1": null,
+        "escalation_recall": null,
+        "records_with_fabrication": null,
+        "fabricated_citation_rate": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "expert_e1_v1",
+      "subset": "va_appeal",
+      "system": "Inkling-2-Mini (new run)",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "e1": null,
+        "outcome_accuracy": null,
+        "citation_f1": null,
+        "escalation_recall": null,
+        "records_with_fabrication": null,
+        "fabricated_citation_rate": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "airgap_g10_v1",
+      "subset": "2x Xeon E5-2660 v2, CPU only",
+      "system": "Mistral-24B",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "connect_calls": null,
+        "external_connects": null,
+        "decode_tok_s": null,
+        "cold_load_s": null,
+        "first_token_s": null,
+        "peak_rss_gib": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    },
+    {
+      "track": "airgap_g10_v1",
+      "subset": "2x Xeon E5-2660 v2, CPU only",
+      "system": "Inkling-2-Mini (new run)",
+      "status": "pending",
+      "n": null,
+      "metrics": {
+        "connect_calls": null,
+        "external_connects": null,
+        "decode_tok_s": null,
+        "cold_load_s": null,
+        "first_token_s": null,
+        "peak_rss_gib": null
+      },
+      "source": null,
+      "caveats": [
+        "No verified result yet."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "use": "Exam only. Never train on, select with or tune against these detectors.",
+  "detectors": {
+    "desklib": {
+      "group": "ring2",
+      "model": "desklib/ai-text-detector-v1.01",
+      "revision": null,
+      "threshold": 0.5,
+      "ai_if": ">",
+      "calibrated_fpr_1pct": false
+    },
+    "radar": {
+      "group": "ring2",
+      "model": "TrustSafeAI/RADAR-Vicuna-7B",
+      "revision": null,
+      "threshold": 0.5,
+      "ai_if": ">",
+      "calibrated_fpr_1pct": false
+    },
+    "fdg_27b": {
+      "group": "ring2",
+      "model": "Fast-DetectGPT with EleutherAI/gpt-neo-2.7B",
+      "revision": null,
+      "threshold": 0.5,
+      "ai_if": ">",
+      "calibrated_fpr_1pct": false
+    },
+    "binoculars": {
+      "group": "ring2",
+      "model": "Binoculars with tiiuae/falcon-7b and falcon-7b-instruct",
+      "revision": null,
+      "threshold": 0.8536432310785527,
+      "ai_if": "<=",
+      "calibrated_fpr_1pct": false
+    },
+    "rasbt-modernbert-8k": {
+      "group": "wall7",
+      "model": "rasbt/ai-text-detector-modernbert",
+      "revision": "a6efd4bf6ecd852f332b2569ae0f98cae13b7985",
+      "license": "apache-2.0",
+      "threshold": 0.9979617595672607,
+      "ai_if": ">",
+      "calibrated_fpr_1pct": true,
+      "calibration_n_human": 734,
+      "achieved_fpr": 0.009537
+    },
+    "georgedrayson-modernbert-raid-mage": {
+      "group": "wall7",
+      "model": "GeorgeDrayson/modernbert-ai-detection-raid-mage",
+      "revision": "e047d9c56f51a7e5c5ef5b0dd556f519bb9dd624",
+      "license": "apache-2.0",
+      "threshold": 0.9982859492301941,
+      "ai_if": ">",
+      "calibrated_fpr_1pct": true,
+      "calibration_n_human": 734,
+      "achieved_fpr": 0.009537
+    },
+    "aicodexlab-modernbert-8k": {
+      "group": "wall7",
+      "model": "AICodexLab/answerdotai-ModernBERT-base-ai-detector",
+      "revision": "7839e63277a262579bc98932bbe804b11ee63810",
+      "license": "apache-2.0",
+      "threshold": 0.9999997615814209,
+      "ai_if": ">",
+      "calibrated_fpr_1pct": true,
+      "calibration_n_human": 734,
+      "achieved_fpr": 0.009537
+    },
+    "tropa-mini-deberta-v3": {
+      "group": "wall7",
+      "model": "wasitaigeneratedcom/tropa-mini-ai-text-detector",
+      "revision": "10fecd0856ed65ddfe92b88416b0a1e1350d8fb8",
+      "license": "apache-2.0",
+      "threshold": 0.9992543454864062,
+      "ai_if": ">",
+      "calibrated_fpr_1pct": true,
+      "calibration_n_human": 734,
+      "achieved_fpr": 0.009537
+    },
+    "fakespot-roberta-shortform": {
+      "group": "wall7",
+      "model": "fakespot-ai/roberta-base-ai-text-detection-v1",
+      "revision": "f9cdb14d1f8b105f597d80fa7b56f20c6ea0e9db",
+      "license": "apache-2.0",
+      "threshold": 0.9962729215621948,
+      "ai_if": ">",
+      "calibrated_fpr_1pct": true,
+      "calibration_n_human": 734,
+      "achieved_fpr": 0.009537
+    },
+    "mayzhou-e5-small-semantic": {
+      "group": "wall7",
+      "model": "MayZhou/e5-small-lora-ai-generated-detector",
+      "revision": "483fc4969592dc20e00e5130e7187b5dd25dbcc7",
+      "license": "mit",
+      "threshold": 0.9394180774688721,
+      "ai_if": ">",
+      "calibrated_fpr_1pct": true,
+      "calibration_n_human": 734,
+      "achieved_fpr": 0.009537
+    },
+    "fast-detectgpt-gptneo125m": {
+      "group": "wall7",
+      "model": "EleutherAI/gpt-neo-125m",
+      "revision": "21def0189f5705e2521767faed922f1f15e7d7db",
+      "license": "mit",
+      "threshold": 2.1802568435668945,
+      "ai_if": ">",
+      "calibrated_fpr_1pct": true,
+      "calibration_n_human": 734,
+      "achieved_fpr": 0.009537
+    }
+  }
+}
