@@ -61,6 +61,14 @@ Return JSON.
 - Three arena items leave out quoted text whose source is unknown (`quote_context_omitted: true`). The leaderboard used the full prompts, so new arena results are not exactly comparable. Ten sparks can only show a direction.
 - The reference tweets and saved outputs are not included.
 
+## Per-author shape check
+
+The fitter records median and quantile bands from training documents for each author and format. It normalizes line endings and splits paragraphs at blank lines. The hard checks use character count, number of gaps between paragraphs and mean paragraph length. They pass at or between the 5th and 95th percentiles. Word count and whitespace fraction produce soft violations. Single line breaks contribute to the character and whitespace counts.
+
+The length ratio divides the draft's character count by the profile's median character count. The closeness score is one divided by one plus the mean absolute deviation from the five feature medians, with each deviation scaled to half its 10th-to-90th percentile span and a minimum spread. A score of 1 means all five features match their medians.
+
+Profiles need at least five non-empty training documents. Similar formats or authors can have overlapping bands, and a small sample can give unstable bands. The result measures structural cadence only. It supplies no evidence of who wrote the draft.
+
 ## Track 3: `expert_e1_v1`
 
 The 172 held-out cases are strictly newer than the training cases. `eval_expert_e1.py` is an unchanged copy of the grader. For each case, E1 is the average of three scores: correct outcome, citation F1 and escalation-flag recall. E1 is 0 if the answer has a made-up citation or a date in the prose that is not in the case.

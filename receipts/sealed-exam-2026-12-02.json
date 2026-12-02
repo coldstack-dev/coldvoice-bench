@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02",
+  "benchmark": "150-item long-form sealed exam",
+  "review_scope": "Artifact checksums and reported aggregates verified against the sealed summary. Raw inputs, drafts and model files are withheld.",
+  "source_manifest": {
+    "file": "SHA256SUMS",
+    "sha256": "bf1b31aeb92e5d4e4e23b9bcc913e8f8e6bc024b26da2ad72e6b08a04679ca82",
+    "entries_verified": 45
+  },
+  "source_artifacts": {
+    "V3_SUMMARY.json": "2a4ff7f0a52dd51da6c7f9e286028624931997b9db352a093357678fd9868221",
+    "eval_summary_full.json": "4767bbe1f89b958206b14e7c1a9422f6f199bf546035cf05b924f29f1f6fd0c9",
+    "FROZEN.json": "7ad4564d2ebebf6a4dc92b83709ef248e1379dccd1c181fc227e808fdeed8618",
+    "gen_meta.json": "f8c5f2cacb0ed6a760d337ad77a3ac4469f5b2b09ed3abc1dae149b24b6df718",
+    "frozen-drafts.jsonl": "509d91242ad8abd57c90e920d80ba6127208e5da7b2cc6b288ac457d266b18dc",
+    "V3_9B_Bo4.jsonl": "30dfd15948521164a87d55631c7d547e347598c2319d1422df464714874a7ad6",
+    "V3_9B_Bo1.jsonl": "d9f2b162a33d2f3a2fe39d413903433d6e95139034cf08e41168921ca3e1338f",
+    "M2_clean_Q4KM.jsonl": "f0ab030432fa232c67a20593308f2336de6092d6d0f2de1893984e46f7a3a20a"
+  },
+  "frozen_selection": {
+    "ai_text_classifiers_used": [],
+    "candidates_per_brief": {
+      "V3_9B_Bo4": 4,
+      "V3_9B_Bo1": 1
+    }
+  },
+  "arms": [
+    "V3_9B_Bo4",
+    "V3_9B_Bo1",
+    "M2_clean_Q4KM"
+  ],
+  "bo4_kagan_fab_per_doc": 1.53
+}

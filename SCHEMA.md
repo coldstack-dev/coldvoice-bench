@@ -64,3 +64,11 @@ Give the model only `holdout_inputs.jsonl` and the allowed labels in `rules.json
 Each row has `track`, `subset`, `system`, `status`, `n`, `metrics`, `source` and `caveats`. For verified rows, `source` holds `report`, `date` and `sha256`. For pending rows, `n`, `source` and every metric are `null`. In a verified row, a `null` or absent metric means the row does not report it.
 
 The retired Cold Voice M2 rows also have `detector_free_training: false` and `superseded_by_m2_clean: true`. The M2_clean rows have `detector_free_training: true`. `METHODOLOGY.md` explains why. Rows without these fields make no claim either way.
+
+Tracks may list a subset of their metrics under `detector_metrics` for a separate table. The `sealed_exam` object holds its own rows, caveats, detector columns and a relative link to a receipt. Its `req_coverage` is a fraction. Its `length_ratio` compares output length with human reference length. `wall7_1pct_delta_vs_m2_pp` is the change from the rescored M2_clean baseline in percentage points.
+
+## Per-author shape check
+
+Training JSONL uses string fields `id`, `author`, `format` and `text`. IDs must be unique. The fitter refuses evaluation IDs and chunks whose ID prefix before `#` matches a supplied evaluation ID. The profile output is a JSON object keyed by author, then by format under `formats`. It contains aggregate statistics and the author and format labels.
+
+Draft JSONL uses string fields `id` and `text`. The scorer prints one JSON object per draft with the draft ID, measured features, length ratio, score, violations, and `ai_text_classifiers_used: []`. `PASS` means all hard checks passed. `FAIL` means the draft was empty or fell outside at least one hard band. `INCOMPLETE` means the selected author or format has no profile. These statuses are reported in JSONL. Invalid input exits with code 2.

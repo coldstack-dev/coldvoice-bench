@@ -1,6 +1,6 @@
-# ColdVoice-Bench v1
+# ColdVoice-Bench v1.1
 
-A benchmark for local writing models. It has four separate tracks and no overall score.
+A benchmark for local writing models. It reports each of its four tracks separately.
 
 | Track | Items | What it checks |
 |---|---:|---|
@@ -39,6 +39,17 @@ python3 -m coldvoice_bench score shortform_slop_v1 --outputs out.jsonl --posel-d
 
 Keep the files outside this folder, or `verify-pack` will fail. The scorer runs this code only if all three files match the pinned SHA-256 values. It never downloads them.
 
+### Per-author shape check
+
+Fit a profile from at least five non-empty training documents per author and format. Keep your input and output files outside the pack. Supply the held-out and evaluation IDs in a UTF-8 text file, one ID per line. Use an empty file for datasets with no held-out or evaluation IDs.
+
+```sh
+python3 -m coldvoice_bench fit-shape --train train.jsonl --forbid-ids heldout.ids --out profiles.json
+python3 -m coldvoice_bench score-shape --profiles profiles.json --author demo --format essay --outputs drafts.jsonl
+```
+
+The check measures paragraph cadence and length against the selected author's training profile. It uses only the Python standard library and returns `ai_text_classifiers_used: []`. Authorship, factual accuracy and writing quality require separate evidence. See [input and output fields](SCHEMA.md#per-author-shape-check) and [how the check works](METHODOLOGY.md#per-author-shape-check).
+
 ## Run the tests
 
 ```sh
@@ -50,7 +61,7 @@ The G1 test also needs numpy, scipy and scikit-learn. It is skipped without them
 
 ## Limitations
 
-- Results are in `LEADERBOARD.md` and `leaderboard.json`. Every verified row has a source report, date, SHA-256, sample size and caveats. The reports are not included. Pending rows have no numbers.
+- Results are in `LEADERBOARD.md` and `leaderboard.json`. Every verified row has a source report or receipt with the date, SHA-256, sample size and caveats. The sealed exam covers 150 held-out items and has its own [receipt](receipts/sealed-exam-2026-12-02.json). Pending rows have no numbers.
 - The Cold Voice rows use different models in different tracks. Do not combine them.
 - The Cold Voice M2 rows are **not detector-free** and are retired. The M2_clean rows replace them: no detector was used to train or choose that model. `METHODOLOGY.md` also covers the M0 rows.
 - The questions and answers become public when this pack is released. After that, a good score cannot prove that a model never saw them. Say what your model trained on.

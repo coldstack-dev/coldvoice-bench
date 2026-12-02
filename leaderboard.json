@@ -1,10 +1,10 @@
 {
   "benchmark": "ColdVoice-Bench",
-  "version": "1.0.0",
-  "note": "Every verified row cites its report. There is no overall score: the Cold Voice rows use different models in different tracks, so do not combine them. One Cold Voice short-form arm is left out because its training data cannot be released, so nobody else can reproduce it. It scored below Posel's Inkling model on the 10-spark arena. The short-form results were scored on the full original prompts. The pack omits quote context from some arena items. A value shown as not reported is not in the report. The Cold Voice M2 rows are not detector-free and are retired. The M2_clean rows replace them. The Cold Voice M0 rows in voice_public_v1 did not train on detectors, but a score that included detectors helped choose them. See METHODOLOGY.md.",
+  "version": "1.1.0",
+  "note": "Every verified result cites its report or receipt. Each track reports its own results. The short-form table uses the original prompts, including quote context omitted from some packed items. One unreproducible Cold Voice short-form arm is omitted. It ranked below Inkling on the 10-spark arena. M2_clean replaces the retired M2 rows. The M0 rows in voice_public_v1 used detector results during selection. See METHODOLOGY.md.",
   "tracks": {
     "voice_public_v1": {
-      "description": "Long-form author voice. Each author has its own table. Percentages are out of 100. G1 AUROC and PPL ratio are best near 0.5 and 1.",
+      "description": "Long-form author voice. Each author has its own tables. Percentages are out of 100. PPL ratio is best near 1.",
       "metrics": [
         "coherence_5check_pct",
         "fact_ok_pct",
@@ -18,6 +18,13 @@
         "wall7_fpr1_pass_pct",
         "true_pub_wall7_pct",
         "copy8_doc_pct"
+      ],
+      "detector_metrics": [
+        "g1_auroc",
+        "max_detector_auroc_dist",
+        "ring2_all4_pass_pct",
+        "wall7_fpr1_pass_pct",
+        "true_pub_wall7_pct"
       ]
     },
     "shortform_slop_v1": {
@@ -30,6 +37,11 @@
         "antithesis_free_pct",
         "crutch_free_pct",
         "fact_grounded_pct"
+      ],
+      "detector_metrics": [
+        "human_and_logic_ok_pct",
+        "mean_p_human",
+        "p_human_pass_pct"
       ]
     },
     "expert_e1_v1": {
@@ -83,7 +95,7 @@
       },
       "caveats": [
         "30 briefs for this author only. Copy-8 is not in the report.",
-        "Detector distance is 0 by definition. References were also used to build the fact vocabulary."
+        "References were also used to build the fact vocabulary."
       ]
     },
     {
@@ -243,7 +255,7 @@
         "30 briefs for this author only. Copy-8 is not in the report.",
         "Both G1 power checks passed.",
         "One model per author. Stock Qwen3.5-9B beats it on facts and the 5-check.",
-        "Compared with BF16, G1 is worse (0.958 vs 0.8042) and wall-7 is better (70.0% vs 60.0%). This GGUF was not archived."
+        "This GGUF was not archived."
       ]
     },
     {
@@ -274,7 +286,7 @@
       "caveats": [
         "30 briefs for this author only. Copy-8 is not in the report.",
         "The 30 chunks come from 10 documents, so they are not independent.",
-        "Detector distance is 0 by definition. References were also used to build the fact vocabulary."
+        "References were also used to build the fact vocabulary."
       ]
     },
     {
@@ -438,7 +450,7 @@
       "caveats": [
         "30 briefs for this author only. Copy-8 is not in the report.",
         "The 30 chunks come from 10 documents, so they are not independent.",
-        "Detector distance is 0 by definition. References were also used to build the fact vocabulary."
+        "References were also used to build the fact vocabulary."
       ]
     },
     {
@@ -1157,7 +1169,7 @@
       "caveats": [
         "30 briefs for this author only.",
         "Fact-matching metrics are left out: the run used a 1-author word list, and human text passed only 43.3% with it. With it, Inkling passed 0.0% and averaged 8.87 invented specifics per document.",
-        "G1 is left out because Power A was not run, so it is not valid here. The unchecked value was 0.927, against 0.806 for dedicated Qwen3.5-9B M0 scored in the same run.",
+        "G1 is left out because Power A was not run, so it is not valid here.",
         "Detector metrics are left out: only 3 of the 11 detectors were run."
       ]
     },
@@ -2184,5 +2196,82 @@
         "No verified result yet."
       ]
     }
-  ]
+  ],
+  "sealed_exam": {
+    "date": "2026-12-02",
+    "description": "The long-form sealed exam uses the same 150 held-out items across all three arms. M2_clean_Q4KM was rescored with the same scorer. TRUE-pub requires both the 5-check and Wall-7 at 1% FPR.",
+    "receipt": "receipts/sealed-exam-2026-12-02.json",
+    "metrics": [
+      "fab_per_doc",
+      "no_invented_pct",
+      "coherence_5check_pct",
+      "req_coverage",
+      "length_ratio"
+    ],
+    "detector_metrics": [
+      "TRUE_pub_pct",
+      "TRUE_pub_count",
+      "wall7_1pct_pct",
+      "wall7_5pct_pct",
+      "wall7_1pct_delta_vs_m2_pp"
+    ],
+    "rows": [
+      {
+        "system": "V3_9B_Bo4",
+        "status": "verified",
+        "n": 150,
+        "metrics": {
+          "fab_per_doc": 0.546,
+          "no_invented_pct": 70.0,
+          "coherence_5check_pct": 70.67,
+          "req_coverage": 0.6721,
+          "length_ratio": 1.0196,
+          "TRUE_pub_pct": 47.33,
+          "TRUE_pub_count": "71/150",
+          "wall7_1pct_pct": 72.67,
+          "wall7_5pct_pct": 41.33,
+          "wall7_1pct_delta_vs_m2_pp": -6.7
+        }
+      },
+      {
+        "system": "V3_9B_Bo1",
+        "status": "verified",
+        "n": 150,
+        "metrics": {
+          "fab_per_doc": 1.466,
+          "no_invented_pct": 51.34,
+          "coherence_5check_pct": 54.67,
+          "req_coverage": 0.6894,
+          "length_ratio": 1.1016,
+          "TRUE_pub_pct": 38.67,
+          "TRUE_pub_count": "58/150",
+          "wall7_1pct_pct": 73.33,
+          "wall7_5pct_pct": 48.0,
+          "wall7_1pct_delta_vs_m2_pp": -6.0
+        }
+      },
+      {
+        "system": "M2_clean_Q4KM",
+        "status": "verified",
+        "n": 150,
+        "metrics": {
+          "fab_per_doc": 2.148,
+          "no_invented_pct": 40.0,
+          "coherence_5check_pct": 62.0,
+          "req_coverage": 0.7787,
+          "length_ratio": 1.1518,
+          "TRUE_pub_pct": 46.0,
+          "TRUE_pub_count": "69/150",
+          "wall7_1pct_pct": 79.33,
+          "wall7_5pct_pct": 52.0,
+          "wall7_1pct_delta_vs_m2_pp": 0.0
+        }
+      }
+    ],
+    "caveats": [
+      "The rescored M2_clean_Q4KM averaged 3.9 times as many fabrications per document as Bo4. Required-fact coverage fell to 0.67 versus 0.78. Kagan was the Bo4 outlier at 1.53 fabrications per document.",
+      "Bo4 uses four times the decode budget of Bo1. Bo1 scored below the rescored baseline on the TRUE-pub composite. Bo4 passed the sealed gate with a lower Wall-7 pass rate than the baseline.",
+      "The factuality scorer builds its vocabulary from training text and held-out reference text. The sealed exam and the 90-brief public track have different scopes. The shape gate was added as a separate metric and has no recorded score in this exam."
+    ]
+  }
 }

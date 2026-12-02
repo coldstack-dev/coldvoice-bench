@@ -3,8 +3,8 @@ import json
 import sys
 from pathlib import Path
 
-from . import leaderboard, pack
-from .common import BenchError
+from . import leaderboard, pack, shape_gate
+from .common import BenchError, load_jsonl
 
 
 def run_score(a):
@@ -42,6 +42,15 @@ def main(argv=None):
     board.add_argument("--format", choices=("md", "json"), default="md")
     verify = cmds.add_parser("verify-pack", help="check hashes, counts and leaks")
     verify.add_argument("--denylist", help="private file outside the pack, one term per line")
+    fit = cmds.add_parser("fit-shape", help="fit per-author shape profiles from training JSONL")
+    fit.add_argument("--train", type=Path, required=True)
+    fit.add_argument("--forbid-ids", type=Path, required=True)
+    fit.add_argument("--out", type=Path, required=True)
+    shape = cmds.add_parser("score-shape", help="check drafts against one author and format")
+    shape.add_argument("--profiles", type=Path, required=True)
+    shape.add_argument("--author", required=True)
+    shape.add_argument("--format", required=True)
+    shape.add_argument("--outputs", type=Path, required=True)
     a = ap.parse_args(argv)
     try:
         if a.command == "score":
@@ -52,9 +61,22 @@ def main(argv=None):
             data = leaderboard.load()
             print(leaderboard.markdown(data) if a.format == "md" else json.dumps(data, indent=2))
             return 0
+        if a.command == "fit-shape":
+            forbidden = {line.strip() for line in a.forbid_ids.read_text(encoding="utf-8").splitlines()}
+            profiles = shape_gate.fit_profiles(load_jsonl(a.train), forbidden)
+            a.out.write_text(json.dumps(profiles, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            return 0
+        if a.command == "score-shape":
+            profiles = json.loads(a.profiles.read_text(encoding="utf-8"))
+            stats = shape_gate.format_profile(profiles, a.author, a.format)
+            results = [{"id": row["id"], **shape_gate.score_candidate(row.get("text"), stats)}
+                       for row in load_jsonl(a.outputs)]
+            for result in results:
+                print(json.dumps(result, sort_keys=True))
+            return 0
         terms = Path(a.denylist).read_text(encoding="utf-8").splitlines() if a.denylist else ()
         errors = pack.verify(terms)
-    except (BenchError, OSError, json.JSONDecodeError) as e:
+    except (BenchError, OSError, UnicodeError, json.JSONDecodeError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
     print("\n".join(errors) if errors else f"OK: {len(pack.pack_files())} files verified")
