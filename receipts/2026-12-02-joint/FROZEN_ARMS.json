@@ -1,0 +1,13 @@
+{
+  "source_record": "./eval/FROZEN_ARMS.json",
+  "source_record_sha256": "cc47fce1fa046d22849418f21d092aea79ce62cd75e88b8ec3d26f623cec54ec",
+  "ai_text_classifiers_used": [],
+  "arms": {
+    "M2": {
+      "frozen_sha256": "57b24097eb889bbafeaef1e0f543fba57015449382f85cb53cc537e8f3b5b1ea"
+    },
+    "DPO": {
+      "frozen_sha256": "f666058b2cd9abc757e80504a3d0c8c3f1055d3c39d06a3512374972d17ec132"
+    }
+  }
+}

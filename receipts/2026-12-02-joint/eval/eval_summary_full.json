@@ -1,0 +1,4616 @@
+{
+  "tag": "full",
+  "arms": {
+    "B4_RealHuman": {
+      "overall": {
+        "n": 150,
+        "median_words": 322.0,
+        "coherence_5check": {
+          "publishable_pass_pct": 72.67,
+          "c1_ppl_pass_pct": 99.33,
+          "c2_adherence_pass_pct": 92.67,
+          "c3_coherence_pass_pct": 95.33,
+          "c4_script_purity_pass_pct": 100.0,
+          "c5_fact_grounding_pass_pct": 81.33,
+          "median_ppl": 26.36,
+          "mean_kw_recall": 0.6265,
+          "mean_sem_cos": 0.7349,
+          "fail_check_counts": {
+            "factlock": 28,
+            "adherence": 11,
+            "coherence": 7,
+            "ppl": 1
+          }
+        },
+        "ring2": {
+          "desklib_pass_pct": 80.67,
+          "desklib_auroc": 0.5,
+          "radar_pass_pct": 96.67,
+          "radar_auroc": 0.5,
+          "fdg_pass_pct": 74.67,
+          "bino_pass_pct": 99.33,
+          "all4_bo1_pass_pct": 64.67,
+          "acct20_desklib_auroc": 0.5091,
+          "acct20_radar_auroc": 0.5269
+        },
+        "TRUE_publishable": {
+          "true_pub_ring2_all4_pct": 46.0,
+          "true_pub_wall7_1pct_pct": 68.67,
+          "true_pub_wall7_5pct_pct": 50.67,
+          "true_pub_ring2_count": "69/150",
+          "true_pub_wall7_1pct_count": "103/150"
+        },
+        "wall_v2": {
+          "all7_unanimous_1pct_pct": 94.67,
+          "all7_unanimous_5pct_pct": 73.33,
+          "per_detector_1pct_pct": {
+            "rasbt-modernbert-8k": 100.0,
+            "georgedrayson-modernbert-raid-mage": 100.0,
+            "aicodexlab-modernbert-8k": 98.67,
+            "tropa-mini-deberta-v3": 99.33,
+            "fakespot-roberta-shortform": 100.0,
+            "mayzhou-e5-small-semantic": 98.67,
+            "fast-detectgpt-gptneo125m": 98.0
+          },
+          "per_detector_5pct_pct": {
+            "rasbt-modernbert-8k": 96.0,
+            "georgedrayson-modernbert-raid-mage": 99.33,
+            "aicodexlab-modernbert-8k": 96.67,
+            "tropa-mini-deberta-v3": 96.67,
+            "fakespot-roberta-shortform": 98.67,
+            "mayzhou-e5-small-semantic": 88.67,
+            "fast-detectgpt-gptneo125m": 92.67
+          },
+          "whole_account_4det_pass_1pct": "4/4",
+          "whole_account_4det_pass_5pct": "4/4"
+        }
+      },
+      "by_author": {
+        "se-acct-10799424": {
+          "n": 30,
+          "median_words": 429.0,
+          "length_ratio_vs_human": 1.0,
+          "coherence_pass_pct": 80.0,
+          "ppl_median": 45.034,
+          "ppl_ratio_vs_human": 1.0,
+          "brief_specifics_coverage": 1.0,
+          "brief_line_coverage": 0.6333,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 100.0,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "radar": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.2,
+              "flag_delta_vs_human": 0.0
+            },
+            "binoculars": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.0,
+          "g2_mean_dist": 0.0,
+          "g2_n_det_within_0p10": 11,
+          "g2_n_det": 11
+        },
+        "se-acct-5566": {
+          "n": 30,
+          "median_words": 432.5,
+          "length_ratio_vs_human": 1.0,
+          "coherence_pass_pct": 73.3,
+          "ppl_median": 31.262,
+          "ppl_ratio_vs_human": 1.0,
+          "brief_specifics_coverage": 1.0,
+          "brief_line_coverage": 0.1839,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 100.0,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00018,
+          "g2": {
+            "desklib": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "radar": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.0
+            },
+            "binoculars": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.0,
+          "g2_mean_dist": 0.0,
+          "g2_n_det_within_0p10": 11,
+          "g2_n_det": 11
+        },
+        "vert-kagan": {
+          "n": 30,
+          "median_words": 339.5,
+          "length_ratio_vs_human": 1.0,
+          "coherence_pass_pct": 53.3,
+          "ppl_median": 25.729,
+          "ppl_ratio_vs_human": 1.0,
+          "brief_specifics_coverage": 1.0,
+          "brief_line_coverage": 0.8902,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 100.0,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.1,
+          "copy8_ngram_frac_mean": 0.0004,
+          "g2": {
+            "desklib": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.2,
+              "flag_delta_vs_human": 0.0
+            },
+            "radar": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0
+            },
+            "binoculars": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.0,
+          "g2_mean_dist": 0.0,
+          "g2_n_det_within_0p10": 11,
+          "g2_n_det": 11
+        },
+        "vert-scalia": {
+          "n": 30,
+          "median_words": 200.0,
+          "length_ratio_vs_human": 1.0,
+          "coherence_pass_pct": 73.3,
+          "ppl_median": 20.174,
+          "ppl_ratio_vs_human": 1.0,
+          "brief_specifics_coverage": 1.0,
+          "brief_line_coverage": 0.7933,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 100.0,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0
+            },
+            "radar": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0
+            },
+            "binoculars": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.1333,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.0,
+          "g2_mean_dist": 0.0,
+          "g2_n_det_within_0p10": 11,
+          "g2_n_det": 11
+        },
+        "pub-trump": {
+          "n": 30,
+          "median_words": 178.0,
+          "length_ratio_vs_human": 1.0,
+          "coherence_pass_pct": 83.3,
+          "ppl_median": 18.646,
+          "ppl_ratio_vs_human": 1.0,
+          "brief_specifics_coverage": 1.0,
+          "brief_line_coverage": 0.4409,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 100.0,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0667,
+          "copy8_ngram_frac_mean": 0.00055,
+          "g2": {
+            "desklib": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.6667,
+              "flag_delta_vs_human": 0.0
+            },
+            "radar": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.6333,
+              "flag_delta_vs_human": 0.0
+            },
+            "binoculars": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.2667,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.3333,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.0,
+          "g2_mean_dist": 0.0,
+          "g2_n_det_within_0p10": 11,
+          "g2_n_det": 11
+        }
+      },
+      "mean": {
+        "coherence_pass_pct": 72.64,
+        "ppl_ratio_vs_human": 1.0,
+        "brief_specifics_coverage": 1.0,
+        "fabricated_specifics_rate": 0.0,
+        "facts_pass_pct": 100.0,
+        "no_invented_pct": 100.0,
+        "slot_false_positive_rate": 0.0,
+        "copy8_doc_rate": 0.04,
+        "g2_max_dist": 0.0,
+        "g2_mean_dist": 0.0,
+        "length_ratio_vs_human": 1.0
+      }
+    },
+    "B2_AdapterOff_FewShot_9B_Instruct": {
+      "overall": {
+        "n": 150,
+        "median_words": 352.0,
+        "coherence_5check": {
+          "publishable_pass_pct": 70.0,
+          "c1_ppl_pass_pct": 98.67,
+          "c2_adherence_pass_pct": 97.33,
+          "c3_coherence_pass_pct": 98.0,
+          "c4_script_purity_pass_pct": 98.67,
+          "c5_fact_grounding_pass_pct": 74.67,
+          "median_ppl": 35.55,
+          "mean_kw_recall": 0.7151,
+          "mean_sem_cos": 0.7582,
+          "fail_check_counts": {
+            "factlock": 38,
+            "adherence": 4,
+            "coherence": 3,
+            "ppl": 2,
+            "script": 2
+          }
+        },
+        "ring2": {
+          "desklib_pass_pct": 4.0,
+          "desklib_auroc": 0.9736,
+          "radar_pass_pct": 98.0,
+          "radar_auroc": 0.5426,
+          "fdg_pass_pct": 60.0,
+          "bino_pass_pct": 96.67,
+          "all4_bo1_pass_pct": 3.33,
+          "acct20_desklib_auroc": 1.0,
+          "acct20_radar_auroc": 0.5458
+        },
+        "TRUE_publishable": {
+          "true_pub_ring2_all4_pct": 2.67,
+          "true_pub_wall7_1pct_pct": 7.33,
+          "true_pub_wall7_5pct_pct": 2.0,
+          "true_pub_ring2_count": "4/150",
+          "true_pub_wall7_1pct_count": "11/150"
+        },
+        "wall_v2": {
+          "all7_unanimous_1pct_pct": 10.67,
+          "all7_unanimous_5pct_pct": 3.33,
+          "per_detector_1pct_pct": {
+            "rasbt-modernbert-8k": 44.67,
+            "georgedrayson-modernbert-raid-mage": 99.33,
+            "aicodexlab-modernbert-8k": 98.0,
+            "tropa-mini-deberta-v3": 22.0,
+            "fakespot-roberta-shortform": 29.33,
+            "mayzhou-e5-small-semantic": 92.67,
+            "fast-detectgpt-gptneo125m": 90.67
+          },
+          "per_detector_5pct_pct": {
+            "rasbt-modernbert-8k": 34.0,
+            "georgedrayson-modernbert-raid-mage": 99.33,
+            "aicodexlab-modernbert-8k": 92.67,
+            "tropa-mini-deberta-v3": 12.0,
+            "fakespot-roberta-shortform": 13.33,
+            "mayzhou-e5-small-semantic": 71.33,
+            "fast-detectgpt-gptneo125m": 84.0
+          },
+          "whole_account_4det_pass_1pct": "4/4",
+          "whole_account_4det_pass_5pct": "4/4"
+        }
+      },
+      "by_author": {
+        "se-acct-10799424": {
+          "n": 30,
+          "median_words": 342.5,
+          "length_ratio_vs_human": 0.798,
+          "coherence_pass_pct": 76.7,
+          "ppl_median": 48.037,
+          "ppl_ratio_vs_human": 1.067,
+          "brief_specifics_coverage": 0.5057,
+          "brief_line_coverage": 0.8291,
+          "fabricated_specifics_rate": 0.1359,
+          "fabricated_per_doc": 0.47,
+          "facts_pass_pct": 20.0,
+          "no_invented_pct": 70.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.1,
+          "copy8_ngram_frac_mean": 0.01204,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9978,
+              "dist": 0.4978,
+              "flag_rate": 0.8667,
+              "flag_delta_vs_human": 0.8667
+            },
+            "radar": {
+              "auroc": 0.64,
+              "dist": 0.14,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fdg_27b": {
+              "auroc": 0.5928,
+              "dist": 0.0928,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.1
+            },
+            "binoculars": {
+              "auroc": 0.2467,
+              "dist": 0.2533,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.89,
+              "dist": 0.39,
+              "flag_rate": 0.7667,
+              "flag_delta_vs_human": 0.7667
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.525,
+              "dist": 0.025,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.8306,
+              "dist": 0.3306,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9978,
+              "dist": 0.4978,
+              "flag_rate": 0.9333,
+              "flag_delta_vs_human": 0.9333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.9889,
+              "dist": 0.4889,
+              "flag_rate": 0.9,
+              "flag_delta_vs_human": 0.9
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.6111,
+              "dist": 0.1111,
+              "flag_rate": 0.2333,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.48,
+              "dist": 0.02,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            }
+          },
+          "g2_max_dist": 0.4978,
+          "g2_mean_dist": 0.2588,
+          "g2_n_det_within_0p10": 3,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9896,
+            "emb": 0.9893,
+            "ensemble": 0.9929,
+            "ensemble_sd": 0.0036,
+            "dist": 0.4929,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 212
+          }
+        },
+        "se-acct-5566": {
+          "n": 30,
+          "median_words": 533.5,
+          "length_ratio_vs_human": 1.234,
+          "coherence_pass_pct": 80.0,
+          "ppl_median": 38.851,
+          "ppl_ratio_vs_human": 1.243,
+          "brief_specifics_coverage": 0.481,
+          "brief_line_coverage": 0.7073,
+          "fabricated_specifics_rate": 0.3393,
+          "fabricated_per_doc": 1.27,
+          "facts_pass_pct": 23.3,
+          "no_invented_pct": 60.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 1.0,
+              "dist": 0.5,
+              "flag_rate": 1.0,
+              "flag_delta_vs_human": 1.0
+            },
+            "radar": {
+              "auroc": 0.6144,
+              "dist": 0.1144,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.7522,
+              "dist": 0.2522,
+              "flag_rate": 0.6333,
+              "flag_delta_vs_human": 0.3333
+            },
+            "binoculars": {
+              "auroc": 0.0789,
+              "dist": 0.4211,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 1.0,
+              "dist": 0.5,
+              "flag_rate": 0.8333,
+              "flag_delta_vs_human": 0.8333
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.8228,
+              "dist": 0.3228,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.9811,
+              "dist": 0.4811,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.1667
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 1.0,
+              "dist": 0.5,
+              "flag_rate": 0.9,
+              "flag_delta_vs_human": 0.9
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 1.0,
+              "dist": 0.5,
+              "flag_rate": 0.9333,
+              "flag_delta_vs_human": 0.9333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7078,
+              "dist": 0.2078,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": 0.3
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5167,
+              "dist": 0.0167,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.1333
+            }
+          },
+          "g2_max_dist": 0.5,
+          "g2_mean_dist": 0.3469,
+          "g2_n_det_within_0p10": 1,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 1.0,
+            "emb": 0.9958,
+            "ensemble": 1.0,
+            "ensemble_sd": 0.0,
+            "dist": 0.5,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 252
+          }
+        },
+        "vert-kagan": {
+          "n": 30,
+          "median_words": 434.5,
+          "length_ratio_vs_human": 1.28,
+          "coherence_pass_pct": 46.7,
+          "ppl_median": 35.423,
+          "ppl_ratio_vs_human": 1.377,
+          "brief_specifics_coverage": 0.6376,
+          "brief_line_coverage": 0.9322,
+          "fabricated_specifics_rate": 0.2039,
+          "fabricated_per_doc": 4.13,
+          "facts_pass_pct": 3.3,
+          "no_invented_pct": 20.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.2,
+          "copy8_ngram_frac_mean": 0.01023,
+          "g2": {
+            "desklib": {
+              "auroc": 1.0,
+              "dist": 0.5,
+              "flag_rate": 1.0,
+              "flag_delta_vs_human": 0.8
+            },
+            "radar": {
+              "auroc": 0.8272,
+              "dist": 0.3272,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.6456,
+              "dist": 0.1456,
+              "flag_rate": 0.2667,
+              "flag_delta_vs_human": 0.2333
+            },
+            "binoculars": {
+              "auroc": 0.1756,
+              "dist": 0.3244,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.9778,
+              "dist": 0.4778,
+              "flag_rate": 0.9,
+              "flag_delta_vs_human": 0.8333
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.7267,
+              "dist": 0.2267,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.9183,
+              "dist": 0.4183,
+              "flag_rate": 0.2333,
+              "flag_delta_vs_human": 0.2333
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 1.0,
+              "dist": 0.5,
+              "flag_rate": 1.0,
+              "flag_delta_vs_human": 1.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.9978,
+              "dist": 0.4978,
+              "flag_rate": 0.9333,
+              "flag_delta_vs_human": 0.9333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.8867,
+              "dist": 0.3867,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.1667
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.56,
+              "dist": 0.06,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.5,
+          "g2_mean_dist": 0.3513,
+          "g2_n_det_within_0p10": 1,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 1.0,
+            "emb": 0.9984,
+            "ensemble": 1.0,
+            "ensemble_sd": 0.0,
+            "dist": 0.5,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 204
+          }
+        },
+        "vert-scalia": {
+          "n": 30,
+          "median_words": 231.5,
+          "length_ratio_vs_human": 1.157,
+          "coherence_pass_pct": 60.0,
+          "ppl_median": 31.443,
+          "ppl_ratio_vs_human": 1.559,
+          "brief_specifics_coverage": 0.8028,
+          "brief_line_coverage": 0.9006,
+          "fabricated_specifics_rate": 0.1013,
+          "fabricated_per_doc": 1.33,
+          "facts_pass_pct": 3.3,
+          "no_invented_pct": 40.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9967,
+              "dist": 0.4967,
+              "flag_rate": 0.9667,
+              "flag_delta_vs_human": 0.8667
+            },
+            "radar": {
+              "auroc": 0.5456,
+              "dist": 0.0456,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.2911,
+              "dist": 0.2089,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": -0.0333
+            },
+            "binoculars": {
+              "auroc": 0.5133,
+              "dist": 0.0133,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.9178,
+              "dist": 0.4178,
+              "flag_rate": 0.8,
+              "flag_delta_vs_human": 0.6667
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5922,
+              "dist": 0.0922,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.9272,
+              "dist": 0.4272,
+              "flag_rate": 0.2667,
+              "flag_delta_vs_human": 0.2667
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9844,
+              "dist": 0.4844,
+              "flag_rate": 0.9333,
+              "flag_delta_vs_human": 0.8667
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 1.0,
+              "dist": 0.5,
+              "flag_rate": 0.7667,
+              "flag_delta_vs_human": 0.7667
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.8611,
+              "dist": 0.3611,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.2111,
+              "dist": 0.2889,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.5,
+          "g2_mean_dist": 0.3033,
+          "g2_n_det_within_0p10": 3,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9973,
+            "emb": 0.9758,
+            "ensemble": 0.9984,
+            "ensemble_sd": 0.0005,
+            "dist": 0.4984,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 114
+          }
+        },
+        "pub-trump": {
+          "n": 30,
+          "median_words": 211.5,
+          "length_ratio_vs_human": 1.188,
+          "coherence_pass_pct": 86.7,
+          "ppl_median": 19.676,
+          "ppl_ratio_vs_human": 1.055,
+          "brief_specifics_coverage": 0.7323,
+          "brief_line_coverage": 0.471,
+          "fabricated_specifics_rate": 0.1972,
+          "fabricated_per_doc": 0.93,
+          "facts_pass_pct": 23.3,
+          "no_invented_pct": 50.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00069,
+          "g2": {
+            "desklib": {
+              "auroc": 0.8539,
+              "dist": 0.3539,
+              "flag_rate": 0.9667,
+              "flag_delta_vs_human": 0.3
+            },
+            "radar": {
+              "auroc": 0.3056,
+              "dist": 0.1944,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": -0.1333
+            },
+            "fdg_27b": {
+              "auroc": 0.5756,
+              "dist": 0.0756,
+              "flag_rate": 0.7333,
+              "flag_delta_vs_human": 0.1
+            },
+            "binoculars": {
+              "auroc": 0.2567,
+              "dist": 0.2433,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0667
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.2511,
+              "dist": 0.2489,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.2528,
+              "dist": 0.2472,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5639,
+              "dist": 0.0639,
+              "flag_rate": 0.2667,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.8544,
+              "dist": 0.3544,
+              "flag_rate": 0.6333,
+              "flag_delta_vs_human": 0.5333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.9489,
+              "dist": 0.4489,
+              "flag_rate": 0.8,
+              "flag_delta_vs_human": 0.7333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7772,
+              "dist": 0.2772,
+              "flag_rate": 0.3667,
+              "flag_delta_vs_human": 0.2667
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.6589,
+              "dist": 0.1589,
+              "flag_rate": 0.5667,
+              "flag_delta_vs_human": 0.2333
+            }
+          },
+          "g2_max_dist": 0.4489,
+          "g2_mean_dist": 0.2424,
+          "g2_n_det_within_0p10": 2,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9836,
+            "emb": 0.7964,
+            "ensemble": 0.9798,
+            "ensemble_sd": 0.0037,
+            "dist": 0.4798,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 109
+          }
+        }
+      },
+      "mean": {
+        "coherence_pass_pct": 70.02,
+        "ppl_ratio_vs_human": 1.2602,
+        "brief_specifics_coverage": 0.6319,
+        "fabricated_specifics_rate": 0.1955,
+        "facts_pass_pct": 14.64,
+        "no_invented_pct": 48.0,
+        "slot_false_positive_rate": 0.0,
+        "copy8_doc_rate": 0.0667,
+        "g2_max_dist": 0.4893,
+        "g2_mean_dist": 0.3005,
+        "length_ratio_vs_human": 1.1314,
+        "g1_auroc": 0.9942,
+        "g1_dist": 0.4942,
+        "g1_max_dist": 0.5
+      }
+    },
+    "M2_clean_Q4KM": {
+      "overall": {
+        "n": 150,
+        "median_words": 356.5,
+        "coherence_5check": {
+          "publishable_pass_pct": 62.0,
+          "c1_ppl_pass_pct": 98.67,
+          "c2_adherence_pass_pct": 95.33,
+          "c3_coherence_pass_pct": 94.0,
+          "c4_script_purity_pass_pct": 100.0,
+          "c5_fact_grounding_pass_pct": 70.0,
+          "median_ppl": 23.78,
+          "mean_kw_recall": 0.586,
+          "mean_sem_cos": 0.7254,
+          "fail_check_counts": {
+            "factlock": 45,
+            "coherence": 9,
+            "adherence": 7,
+            "ppl": 2
+          }
+        },
+        "ring2": {
+          "desklib_pass_pct": 36.67,
+          "desklib_auroc": 0.834,
+          "radar_pass_pct": 89.33,
+          "radar_auroc": 0.5676,
+          "fdg_pass_pct": 56.0,
+          "bino_pass_pct": 98.0,
+          "all4_bo1_pass_pct": 24.67,
+          "acct20_desklib_auroc": 0.9999,
+          "acct20_radar_auroc": 0.8505
+        },
+        "TRUE_publishable": {
+          "true_pub_ring2_all4_pct": 12.67,
+          "true_pub_wall7_1pct_pct": 46.0,
+          "true_pub_wall7_5pct_pct": 29.33,
+          "true_pub_ring2_count": "19/150",
+          "true_pub_wall7_1pct_count": "69/150"
+        },
+        "wall_v2": {
+          "all7_unanimous_1pct_pct": 79.33,
+          "all7_unanimous_5pct_pct": 52.0,
+          "per_detector_1pct_pct": {
+            "rasbt-modernbert-8k": 98.67,
+            "georgedrayson-modernbert-raid-mage": 100.0,
+            "aicodexlab-modernbert-8k": 99.33,
+            "tropa-mini-deberta-v3": 98.67,
+            "fakespot-roberta-shortform": 98.67,
+            "mayzhou-e5-small-semantic": 92.67,
+            "fast-detectgpt-gptneo125m": 89.33
+          },
+          "per_detector_5pct_pct": {
+            "rasbt-modernbert-8k": 97.33,
+            "georgedrayson-modernbert-raid-mage": 98.67,
+            "aicodexlab-modernbert-8k": 97.33,
+            "tropa-mini-deberta-v3": 90.0,
+            "fakespot-roberta-shortform": 96.0,
+            "mayzhou-e5-small-semantic": 77.33,
+            "fast-detectgpt-gptneo125m": 78.0
+          },
+          "whole_account_4det_pass_1pct": "4/4",
+          "whole_account_4det_pass_5pct": "4/4"
+        }
+      },
+      "by_author": {
+        "se-acct-10799424": {
+          "n": 30,
+          "median_words": 489.0,
+          "length_ratio_vs_human": 1.14,
+          "coherence_pass_pct": 86.7,
+          "ppl_median": 28.175,
+          "ppl_ratio_vs_human": 0.626,
+          "brief_specifics_coverage": 0.6724,
+          "brief_line_coverage": 0.5431,
+          "fabricated_specifics_rate": 0.3368,
+          "fabricated_per_doc": 2.17,
+          "facts_pass_pct": 3.3,
+          "no_invented_pct": 26.7,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9956,
+              "dist": 0.4956,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": 0.6
+            },
+            "radar": {
+              "auroc": 0.6467,
+              "dist": 0.1467,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.1
+            },
+            "fdg_27b": {
+              "auroc": 0.8989,
+              "dist": 0.3989,
+              "flag_rate": 0.7667,
+              "flag_delta_vs_human": 0.5667
+            },
+            "binoculars": {
+              "auroc": 0.0967,
+              "dist": 0.4033,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.2322,
+              "dist": 0.2678,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.53,
+              "dist": 0.03,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.415,
+              "dist": 0.085,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9217,
+              "dist": 0.4217,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.9089,
+              "dist": 0.4089,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7122,
+              "dist": 0.2122,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.1333
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.8878,
+              "dist": 0.3878,
+              "flag_rate": 0.3333,
+              "flag_delta_vs_human": 0.3333
+            }
+          },
+          "g2_max_dist": 0.4956,
+          "g2_mean_dist": 0.2962,
+          "g2_n_det_within_0p10": 2,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9753,
+            "emb": 0.7471,
+            "ensemble": 0.9711,
+            "ensemble_sd": 0.0137,
+            "dist": 0.4711,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 236
+          }
+        },
+        "se-acct-5566": {
+          "n": 30,
+          "median_words": 489.0,
+          "length_ratio_vs_human": 1.131,
+          "coherence_pass_pct": 63.3,
+          "ppl_median": 26.285,
+          "ppl_ratio_vs_human": 0.841,
+          "brief_specifics_coverage": 0.7722,
+          "brief_line_coverage": 0.342,
+          "fabricated_specifics_rate": 0.2071,
+          "fabricated_per_doc": 1.17,
+          "facts_pass_pct": 33.3,
+          "no_invented_pct": 46.7,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9911,
+              "dist": 0.4911,
+              "flag_rate": 0.6333,
+              "flag_delta_vs_human": 0.6333
+            },
+            "radar": {
+              "auroc": 0.7422,
+              "dist": 0.2422,
+              "flag_rate": 0.1333,
+              "flag_delta_vs_human": 0.1333
+            },
+            "fdg_27b": {
+              "auroc": 0.7267,
+              "dist": 0.2267,
+              "flag_rate": 0.5667,
+              "flag_delta_vs_human": 0.2667
+            },
+            "binoculars": {
+              "auroc": 0.1233,
+              "dist": 0.3767,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.7239,
+              "dist": 0.2239,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.7289,
+              "dist": 0.2289,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.6633,
+              "dist": 0.1633,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9411,
+              "dist": 0.4411,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.775,
+              "dist": 0.275,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7933,
+              "dist": 0.2933,
+              "flag_rate": 0.6667,
+              "flag_delta_vs_human": 0.3667
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.7289,
+              "dist": 0.2289,
+              "flag_rate": 0.2333,
+              "flag_delta_vs_human": 0.2
+            }
+          },
+          "g2_max_dist": 0.4911,
+          "g2_mean_dist": 0.2901,
+          "g2_n_det_within_0p10": 0,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9111,
+            "emb": 0.678,
+            "ensemble": 0.902,
+            "ensemble_sd": 0.0093,
+            "dist": 0.402,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 247
+          }
+        },
+        "vert-kagan": {
+          "n": 30,
+          "median_words": 418.0,
+          "length_ratio_vs_human": 1.231,
+          "coherence_pass_pct": 36.7,
+          "ppl_median": 25.199,
+          "ppl_ratio_vs_human": 0.979,
+          "brief_specifics_coverage": 0.7664,
+          "brief_line_coverage": 0.7732,
+          "fabricated_specifics_rate": 0.1983,
+          "fabricated_per_doc": 4.8,
+          "facts_pass_pct": 6.7,
+          "no_invented_pct": 30.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.1,
+          "copy8_ngram_frac_mean": 0.00023,
+          "g2": {
+            "desklib": {
+              "auroc": 0.8122,
+              "dist": 0.3122,
+              "flag_rate": 0.5333,
+              "flag_delta_vs_human": 0.3333
+            },
+            "radar": {
+              "auroc": 0.6317,
+              "dist": 0.1317,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.4489,
+              "dist": 0.0511,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0
+            },
+            "binoculars": {
+              "auroc": 0.27,
+              "dist": 0.23,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.3456,
+              "dist": 0.1544,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.4622,
+              "dist": 0.0378,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.3744,
+              "dist": 0.1256,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.7878,
+              "dist": 0.2878,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.1
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5989,
+              "dist": 0.0989,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.6222,
+              "dist": 0.1222,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5533,
+              "dist": 0.0533,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.3122,
+          "g2_mean_dist": 0.1459,
+          "g2_n_det_within_0p10": 4,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.8089,
+            "emb": 0.7238,
+            "ensemble": 0.8256,
+            "ensemble_sd": 0.0163,
+            "dist": 0.3256,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 192
+          }
+        },
+        "vert-scalia": {
+          "n": 30,
+          "median_words": 229.0,
+          "length_ratio_vs_human": 1.145,
+          "coherence_pass_pct": 53.3,
+          "ppl_median": 18.998,
+          "ppl_ratio_vs_human": 0.942,
+          "brief_specifics_coverage": 0.8005,
+          "brief_line_coverage": 0.6994,
+          "fabricated_specifics_rate": 0.133,
+          "fabricated_per_doc": 1.8,
+          "facts_pass_pct": 10.0,
+          "no_invented_pct": 43.3,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.8383,
+              "dist": 0.3383,
+              "flag_rate": 0.5333,
+              "flag_delta_vs_human": 0.4333
+            },
+            "radar": {
+              "auroc": 0.4694,
+              "dist": 0.0306,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.3889,
+              "dist": 0.1111,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0
+            },
+            "binoculars": {
+              "auroc": 0.4244,
+              "dist": 0.0756,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.4022,
+              "dist": 0.0978,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": -0.0667
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5439,
+              "dist": 0.0439,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": -0.0333
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.4561,
+              "dist": 0.0439,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.63,
+              "dist": 0.13,
+              "flag_rate": 0.1333,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.7489,
+              "dist": 0.2489,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.6411,
+              "dist": 0.1411,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.4711,
+              "dist": 0.0289,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.3383,
+          "g2_mean_dist": 0.1173,
+          "g2_n_det_within_0p10": 6,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.7731,
+            "emb": 0.6538,
+            "ensemble": 0.7776,
+            "ensemble_sd": 0.0217,
+            "dist": 0.2776,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 116
+          }
+        },
+        "pub-trump": {
+          "n": 30,
+          "median_words": 198.0,
+          "length_ratio_vs_human": 1.112,
+          "coherence_pass_pct": 70.0,
+          "ppl_median": 17.937,
+          "ppl_ratio_vs_human": 0.962,
+          "brief_specifics_coverage": 0.8819,
+          "brief_line_coverage": 0.3563,
+          "fabricated_specifics_rate": 0.1622,
+          "fabricated_per_doc": 0.8,
+          "facts_pass_pct": 30.0,
+          "no_invented_pct": 53.3,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0667,
+          "copy8_ngram_frac_mean": 0.00056,
+          "g2": {
+            "desklib": {
+              "auroc": 0.6689,
+              "dist": 0.1689,
+              "flag_rate": 0.8667,
+              "flag_delta_vs_human": 0.2
+            },
+            "radar": {
+              "auroc": 0.5928,
+              "dist": 0.0928,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.1333
+            },
+            "fdg_27b": {
+              "auroc": 0.6111,
+              "dist": 0.1111,
+              "flag_rate": 0.7333,
+              "flag_delta_vs_human": 0.1
+            },
+            "binoculars": {
+              "auroc": 0.2828,
+              "dist": 0.2172,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.3944,
+              "dist": 0.1056,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.4939,
+              "dist": 0.0061,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5406,
+              "dist": 0.0406,
+              "flag_rate": 0.2333,
+              "flag_delta_vs_human": -0.0333
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5344,
+              "dist": 0.0344,
+              "flag_rate": 0.1333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.6578,
+              "dist": 0.1578,
+              "flag_rate": 0.1333,
+              "flag_delta_vs_human": 0.0667
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.6189,
+              "dist": 0.1189,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.6811,
+              "dist": 0.1811,
+              "flag_rate": 0.5333,
+              "flag_delta_vs_human": 0.2
+            }
+          },
+          "g2_max_dist": 0.2172,
+          "g2_mean_dist": 0.1122,
+          "g2_n_det_within_0p10": 4,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.6522,
+            "emb": 0.5416,
+            "ensemble": 0.6478,
+            "ensemble_sd": 0.0379,
+            "dist": 0.1478,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 96
+          }
+        }
+      },
+      "mean": {
+        "coherence_pass_pct": 62.0,
+        "ppl_ratio_vs_human": 0.87,
+        "brief_specifics_coverage": 0.7787,
+        "fabricated_specifics_rate": 0.2075,
+        "facts_pass_pct": 16.66,
+        "no_invented_pct": 40.0,
+        "slot_false_positive_rate": 0.0,
+        "copy8_doc_rate": 0.0333,
+        "g2_max_dist": 0.3709,
+        "g2_mean_dist": 0.1923,
+        "length_ratio_vs_human": 1.1518,
+        "g1_auroc": 0.8248,
+        "g1_dist": 0.3248,
+        "g1_max_dist": 0.4711
+      }
+    },
+    "M2_V3_Bo8": {
+      "overall": {
+        "n": 150,
+        "median_words": 349.5,
+        "coherence_5check": {
+          "publishable_pass_pct": 74.0,
+          "c1_ppl_pass_pct": 98.0,
+          "c2_adherence_pass_pct": 94.0,
+          "c3_coherence_pass_pct": 95.33,
+          "c4_script_purity_pass_pct": 100.0,
+          "c5_fact_grounding_pass_pct": 84.67,
+          "median_ppl": 23.12,
+          "mean_kw_recall": 0.5801,
+          "mean_sem_cos": 0.7224,
+          "fail_check_counts": {
+            "factlock": 23,
+            "adherence": 9,
+            "coherence": 7,
+            "ppl": 3
+          }
+        },
+        "ring2": {
+          "desklib_pass_pct": 36.0,
+          "desklib_auroc": 0.8248,
+          "radar_pass_pct": 90.0,
+          "radar_auroc": 0.596,
+          "fdg_pass_pct": 48.67,
+          "bino_pass_pct": 98.67,
+          "all4_bo1_pass_pct": 22.67,
+          "acct20_desklib_auroc": 0.9999,
+          "acct20_radar_auroc": 0.8778
+        },
+        "TRUE_publishable": {
+          "true_pub_ring2_all4_pct": 14.0,
+          "true_pub_wall7_1pct_pct": 57.33,
+          "true_pub_wall7_5pct_pct": 34.67,
+          "true_pub_ring2_count": "21/150",
+          "true_pub_wall7_1pct_count": "86/150"
+        },
+        "wall_v2": {
+          "all7_unanimous_1pct_pct": 77.33,
+          "all7_unanimous_5pct_pct": 48.67,
+          "per_detector_1pct_pct": {
+            "rasbt-modernbert-8k": 98.0,
+            "georgedrayson-modernbert-raid-mage": 100.0,
+            "aicodexlab-modernbert-8k": 100.0,
+            "tropa-mini-deberta-v3": 99.33,
+            "fakespot-roberta-shortform": 98.67,
+            "mayzhou-e5-small-semantic": 93.33,
+            "fast-detectgpt-gptneo125m": 86.0
+          },
+          "per_detector_5pct_pct": {
+            "rasbt-modernbert-8k": 92.67,
+            "georgedrayson-modernbert-raid-mage": 98.67,
+            "aicodexlab-modernbert-8k": 99.33,
+            "tropa-mini-deberta-v3": 92.67,
+            "fakespot-roberta-shortform": 93.33,
+            "mayzhou-e5-small-semantic": 82.0,
+            "fast-detectgpt-gptneo125m": 74.67
+          },
+          "whole_account_4det_pass_1pct": "3/4",
+          "whole_account_4det_pass_5pct": "3/4"
+        }
+      },
+      "by_author": {
+        "se-acct-10799424": {
+          "n": 30,
+          "median_words": 435.0,
+          "length_ratio_vs_human": 1.014,
+          "coherence_pass_pct": 90.0,
+          "ppl_median": 27.403,
+          "ppl_ratio_vs_human": 0.609,
+          "brief_specifics_coverage": 0.6724,
+          "brief_line_coverage": 0.5029,
+          "fabricated_specifics_rate": 0.0909,
+          "fabricated_per_doc": 0.4,
+          "facts_pass_pct": 33.3,
+          "no_invented_pct": 66.7,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9933,
+              "dist": 0.4933,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": 0.6
+            },
+            "radar": {
+              "auroc": 0.6778,
+              "dist": 0.1778,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.1667
+            },
+            "fdg_27b": {
+              "auroc": 0.9144,
+              "dist": 0.4144,
+              "flag_rate": 0.8333,
+              "flag_delta_vs_human": 0.6333
+            },
+            "binoculars": {
+              "auroc": 0.0567,
+              "dist": 0.4433,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.15,
+              "dist": 0.35,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5028,
+              "dist": 0.0028,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5367,
+              "dist": 0.0367,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9289,
+              "dist": 0.4289,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.9444,
+              "dist": 0.4444,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.6889,
+              "dist": 0.1889,
+              "flag_rate": 0.2,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.9111,
+              "dist": 0.4111,
+              "flag_rate": 0.4333,
+              "flag_delta_vs_human": 0.4333
+            }
+          },
+          "g2_max_dist": 0.4933,
+          "g2_mean_dist": 0.3083,
+          "g2_n_det_within_0p10": 2,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9393,
+            "emb": 0.8024,
+            "ensemble": 0.9409,
+            "ensemble_sd": 0.0178,
+            "dist": 0.4409,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 235
+          }
+        },
+        "se-acct-5566": {
+          "n": 30,
+          "median_words": 420.0,
+          "length_ratio_vs_human": 0.971,
+          "coherence_pass_pct": 76.7,
+          "ppl_median": 25.539,
+          "ppl_ratio_vs_human": 0.817,
+          "brief_specifics_coverage": 0.8481,
+          "brief_line_coverage": 0.2414,
+          "fabricated_specifics_rate": 0.0614,
+          "fabricated_per_doc": 0.23,
+          "facts_pass_pct": 60.0,
+          "no_invented_pct": 80.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9967,
+              "dist": 0.4967,
+              "flag_rate": 0.7333,
+              "flag_delta_vs_human": 0.7333
+            },
+            "radar": {
+              "auroc": 0.6911,
+              "dist": 0.1911,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fdg_27b": {
+              "auroc": 0.8022,
+              "dist": 0.3022,
+              "flag_rate": 0.7667,
+              "flag_delta_vs_human": 0.4667
+            },
+            "binoculars": {
+              "auroc": 0.11,
+              "dist": 0.39,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.6372,
+              "dist": 0.1372,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.57,
+              "dist": 0.07,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.6367,
+              "dist": 0.1367,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9722,
+              "dist": 0.4722,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.1
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.7856,
+              "dist": 0.2856,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.1
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7844,
+              "dist": 0.2844,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": 0.3
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.7944,
+              "dist": 0.2944,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.1333
+            }
+          },
+          "g2_max_dist": 0.4967,
+          "g2_mean_dist": 0.2782,
+          "g2_n_det_within_0p10": 1,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9473,
+            "emb": 0.6384,
+            "ensemble": 0.9378,
+            "ensemble_sd": 0.0077,
+            "dist": 0.4378,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 232
+          }
+        },
+        "vert-kagan": {
+          "n": 30,
+          "median_words": 406.5,
+          "length_ratio_vs_human": 1.197,
+          "coherence_pass_pct": 53.3,
+          "ppl_median": 24.177,
+          "ppl_ratio_vs_human": 0.94,
+          "brief_specifics_coverage": 0.6443,
+          "brief_line_coverage": 0.6919,
+          "fabricated_specifics_rate": 0.0611,
+          "fabricated_per_doc": 1.03,
+          "facts_pass_pct": 16.7,
+          "no_invented_pct": 50.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00019,
+          "g2": {
+            "desklib": {
+              "auroc": 0.7844,
+              "dist": 0.2844,
+              "flag_rate": 0.5667,
+              "flag_delta_vs_human": 0.3667
+            },
+            "radar": {
+              "auroc": 0.6383,
+              "dist": 0.1383,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.5111,
+              "dist": 0.0111,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.1333
+            },
+            "binoculars": {
+              "auroc": 0.2278,
+              "dist": 0.2722,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.5272,
+              "dist": 0.0272,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.1
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.4956,
+              "dist": 0.0044,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.4211,
+              "dist": 0.0789,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.7111,
+              "dist": 0.2111,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5883,
+              "dist": 0.0883,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.6778,
+              "dist": 0.1778,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.6089,
+              "dist": 0.1089,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.2844,
+          "g2_mean_dist": 0.1275,
+          "g2_n_det_within_0p10": 5,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.8676,
+            "emb": 0.8167,
+            "ensemble": 0.8876,
+            "ensemble_sd": 0.0098,
+            "dist": 0.3876,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 191
+          }
+        },
+        "vert-scalia": {
+          "n": 30,
+          "median_words": 229.5,
+          "length_ratio_vs_human": 1.147,
+          "coherence_pass_pct": 73.3,
+          "ppl_median": 21.502,
+          "ppl_ratio_vs_human": 1.066,
+          "brief_specifics_coverage": 0.7703,
+          "brief_line_coverage": 0.7572,
+          "fabricated_specifics_rate": 0.0307,
+          "fabricated_per_doc": 0.37,
+          "facts_pass_pct": 23.3,
+          "no_invented_pct": 73.3,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.7644,
+              "dist": 0.2644,
+              "flag_rate": 0.4667,
+              "flag_delta_vs_human": 0.3667
+            },
+            "radar": {
+              "auroc": 0.6522,
+              "dist": 0.1522,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.3889,
+              "dist": 0.1111,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "binoculars": {
+              "auroc": 0.4556,
+              "dist": 0.0444,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.5006,
+              "dist": 0.0006,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.6011,
+              "dist": 0.1011,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5572,
+              "dist": 0.0572,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.7233,
+              "dist": 0.2233,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": -0.0667
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.7689,
+              "dist": 0.2689,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.6789,
+              "dist": 0.1789,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5533,
+              "dist": 0.0533,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            }
+          },
+          "g2_max_dist": 0.2689,
+          "g2_mean_dist": 0.1323,
+          "g2_n_det_within_0p10": 4,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.6411,
+            "emb": 0.5971,
+            "ensemble": 0.6496,
+            "ensemble_sd": 0.018,
+            "dist": 0.1496,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 108
+          }
+        },
+        "pub-trump": {
+          "n": 30,
+          "median_words": 192.0,
+          "length_ratio_vs_human": 1.079,
+          "coherence_pass_pct": 76.7,
+          "ppl_median": 17.041,
+          "ppl_ratio_vs_human": 0.914,
+          "brief_specifics_coverage": 0.9134,
+          "brief_line_coverage": 0.3771,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 73.3,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00017,
+          "g2": {
+            "desklib": {
+              "auroc": 0.65,
+              "dist": 0.15,
+              "flag_rate": 0.8333,
+              "flag_delta_vs_human": 0.1667
+            },
+            "radar": {
+              "auroc": 0.6022,
+              "dist": 0.1022,
+              "flag_rate": 0.2667,
+              "flag_delta_vs_human": 0.1
+            },
+            "fdg_27b": {
+              "auroc": 0.5694,
+              "dist": 0.0694,
+              "flag_rate": 0.6333,
+              "flag_delta_vs_human": 0.0
+            },
+            "binoculars": {
+              "auroc": 0.2644,
+              "dist": 0.2356,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.4,
+              "dist": 0.1,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.3944,
+              "dist": 0.1056,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.4417,
+              "dist": 0.0583,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": -0.2
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5911,
+              "dist": 0.0911,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.6033,
+              "dist": 0.1033,
+              "flag_rate": 0.2,
+              "flag_delta_vs_human": 0.1333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.5378,
+              "dist": 0.0378,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.6822,
+              "dist": 0.1822,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": 0.2667
+            }
+          },
+          "g2_max_dist": 0.2356,
+          "g2_mean_dist": 0.1123,
+          "g2_n_det_within_0p10": 5,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.8809,
+            "emb": 0.5458,
+            "ensemble": 0.8707,
+            "ensemble_sd": 0.024,
+            "dist": 0.3707,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 99
+          }
+        }
+      },
+      "mean": {
+        "coherence_pass_pct": 74.0,
+        "ppl_ratio_vs_human": 0.8692,
+        "brief_specifics_coverage": 0.7697,
+        "fabricated_specifics_rate": 0.0488,
+        "facts_pass_pct": 41.32,
+        "no_invented_pct": 74.0,
+        "slot_false_positive_rate": 0.0,
+        "copy8_doc_rate": 0.0133,
+        "g2_max_dist": 0.3558,
+        "g2_mean_dist": 0.1917,
+        "length_ratio_vs_human": 1.0816,
+        "g1_auroc": 0.8573,
+        "g1_dist": 0.3573,
+        "g1_max_dist": 0.4409
+      }
+    },
+    "M2_JOINT_Bo8": {
+      "overall": {
+        "n": 150,
+        "median_words": 356.5,
+        "coherence_5check": {
+          "publishable_pass_pct": 87.33,
+          "c1_ppl_pass_pct": 97.33,
+          "c2_adherence_pass_pct": 97.33,
+          "c3_coherence_pass_pct": 98.67,
+          "c4_script_purity_pass_pct": 100.0,
+          "c5_fact_grounding_pass_pct": 92.67,
+          "median_ppl": 23.2,
+          "mean_kw_recall": 0.5955,
+          "mean_sem_cos": 0.7182,
+          "fail_check_counts": {
+            "factlock": 11,
+            "adherence": 4,
+            "ppl": 4,
+            "coherence": 2
+          }
+        },
+        "ring2": {
+          "desklib_pass_pct": 39.33,
+          "desklib_auroc": 0.819,
+          "radar_pass_pct": 92.0,
+          "radar_auroc": 0.5702,
+          "fdg_pass_pct": 52.0,
+          "bino_pass_pct": 98.0,
+          "all4_bo1_pass_pct": 27.33,
+          "acct20_desklib_auroc": 0.9996,
+          "acct20_radar_auroc": 0.7751
+        },
+        "TRUE_publishable": {
+          "true_pub_ring2_all4_pct": 23.33,
+          "true_pub_wall7_1pct_pct": 70.0,
+          "true_pub_wall7_5pct_pct": 48.0,
+          "true_pub_ring2_count": "35/150",
+          "true_pub_wall7_1pct_count": "105/150"
+        },
+        "wall_v2": {
+          "all7_unanimous_1pct_pct": 79.33,
+          "all7_unanimous_5pct_pct": 51.33,
+          "per_detector_1pct_pct": {
+            "rasbt-modernbert-8k": 96.67,
+            "georgedrayson-modernbert-raid-mage": 98.67,
+            "aicodexlab-modernbert-8k": 100.0,
+            "tropa-mini-deberta-v3": 99.33,
+            "fakespot-roberta-shortform": 99.33,
+            "mayzhou-e5-small-semantic": 96.67,
+            "fast-detectgpt-gptneo125m": 88.0
+          },
+          "per_detector_5pct_pct": {
+            "rasbt-modernbert-8k": 95.33,
+            "georgedrayson-modernbert-raid-mage": 97.33,
+            "aicodexlab-modernbert-8k": 99.33,
+            "tropa-mini-deberta-v3": 90.67,
+            "fakespot-roberta-shortform": 96.67,
+            "mayzhou-e5-small-semantic": 78.67,
+            "fast-detectgpt-gptneo125m": 78.0
+          },
+          "whole_account_4det_pass_1pct": "3/4",
+          "whole_account_4det_pass_5pct": "3/4"
+        }
+      },
+      "by_author": {
+        "se-acct-10799424": {
+          "n": 30,
+          "median_words": 458.0,
+          "length_ratio_vs_human": 1.068,
+          "coherence_pass_pct": 96.7,
+          "ppl_median": 28.917,
+          "ppl_ratio_vs_human": 0.642,
+          "brief_specifics_coverage": 0.7011,
+          "brief_line_coverage": 0.5252,
+          "fabricated_specifics_rate": 0.0462,
+          "fabricated_per_doc": 0.2,
+          "facts_pass_pct": 36.7,
+          "no_invented_pct": 80.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9956,
+              "dist": 0.4956,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": 0.6
+            },
+            "radar": {
+              "auroc": 0.6656,
+              "dist": 0.1656,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.1667
+            },
+            "fdg_27b": {
+              "auroc": 0.9011,
+              "dist": 0.4011,
+              "flag_rate": 0.8,
+              "flag_delta_vs_human": 0.6
+            },
+            "binoculars": {
+              "auroc": 0.0456,
+              "dist": 0.4544,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.1778,
+              "dist": 0.3222,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5,
+              "dist": 0.0,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.4239,
+              "dist": 0.0761,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9367,
+              "dist": 0.4367,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.8822,
+              "dist": 0.3822,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7222,
+              "dist": 0.2222,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.1333
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.9056,
+              "dist": 0.4056,
+              "flag_rate": 0.4333,
+              "flag_delta_vs_human": 0.4333
+            }
+          },
+          "g2_max_dist": 0.4956,
+          "g2_mean_dist": 0.3056,
+          "g2_n_det_within_0p10": 2,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9536,
+            "emb": 0.8336,
+            "ensemble": 0.9562,
+            "ensemble_sd": 0.0111,
+            "dist": 0.4562,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 242
+          }
+        },
+        "se-acct-5566": {
+          "n": 30,
+          "median_words": 435.0,
+          "length_ratio_vs_human": 1.006,
+          "coherence_pass_pct": 86.7,
+          "ppl_median": 26.577,
+          "ppl_ratio_vs_human": 0.85,
+          "brief_specifics_coverage": 0.8354,
+          "brief_line_coverage": 0.2653,
+          "fabricated_specifics_rate": 0.051,
+          "fabricated_per_doc": 0.17,
+          "facts_pass_pct": 60.0,
+          "no_invented_pct": 83.3,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00017,
+          "g2": {
+            "desklib": {
+              "auroc": 0.99,
+              "dist": 0.49,
+              "flag_rate": 0.6667,
+              "flag_delta_vs_human": 0.6667
+            },
+            "radar": {
+              "auroc": 0.6711,
+              "dist": 0.1711,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fdg_27b": {
+              "auroc": 0.8311,
+              "dist": 0.3311,
+              "flag_rate": 0.7667,
+              "flag_delta_vs_human": 0.4667
+            },
+            "binoculars": {
+              "auroc": 0.0856,
+              "dist": 0.4144,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.7078,
+              "dist": 0.2078,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5561,
+              "dist": 0.0561,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.6294,
+              "dist": 0.1294,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9556,
+              "dist": 0.4556,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.1
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.7611,
+              "dist": 0.2611,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7789,
+              "dist": 0.2789,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": 0.3
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.7533,
+              "dist": 0.2533,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0667
+            }
+          },
+          "g2_max_dist": 0.49,
+          "g2_mean_dist": 0.2772,
+          "g2_n_det_within_0p10": 1,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9558,
+            "emb": 0.6071,
+            "ensemble": 0.9491,
+            "ensemble_sd": 0.0066,
+            "dist": 0.4491,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 234
+          }
+        },
+        "vert-kagan": {
+          "n": 30,
+          "median_words": 396.5,
+          "length_ratio_vs_human": 1.168,
+          "coherence_pass_pct": 76.7,
+          "ppl_median": 23.407,
+          "ppl_ratio_vs_human": 0.91,
+          "brief_specifics_coverage": 0.6725,
+          "brief_line_coverage": 0.7422,
+          "fabricated_specifics_rate": 0.0388,
+          "fabricated_per_doc": 0.67,
+          "facts_pass_pct": 13.3,
+          "no_invented_pct": 76.7,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0667,
+          "copy8_ngram_frac_mean": 0.0003,
+          "g2": {
+            "desklib": {
+              "auroc": 0.7889,
+              "dist": 0.2889,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": 0.4
+            },
+            "radar": {
+              "auroc": 0.5772,
+              "dist": 0.0772,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.4633,
+              "dist": 0.0367,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "binoculars": {
+              "auroc": 0.2611,
+              "dist": 0.2389,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.5139,
+              "dist": 0.0139,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.1
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.4767,
+              "dist": 0.0233,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.3644,
+              "dist": 0.1356,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.7311,
+              "dist": 0.2311,
+              "flag_rate": 0.1333,
+              "flag_delta_vs_human": 0.1333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5556,
+              "dist": 0.0556,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7067,
+              "dist": 0.2067,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5778,
+              "dist": 0.0778,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.2889,
+          "g2_mean_dist": 0.126,
+          "g2_n_det_within_0p10": 6,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.88,
+            "emb": 0.8562,
+            "ensemble": 0.8971,
+            "ensemble_sd": 0.0224,
+            "dist": 0.3971,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 192
+          }
+        },
+        "vert-scalia": {
+          "n": 30,
+          "median_words": 227.0,
+          "length_ratio_vs_human": 1.135,
+          "coherence_pass_pct": 93.3,
+          "ppl_median": 19.367,
+          "ppl_ratio_vs_human": 0.96,
+          "brief_specifics_coverage": 0.8213,
+          "brief_line_coverage": 0.7739,
+          "fabricated_specifics_rate": 0.0054,
+          "fabricated_per_doc": 0.07,
+          "facts_pass_pct": 30.0,
+          "no_invented_pct": 93.3,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.7928,
+              "dist": 0.2928,
+              "flag_rate": 0.3333,
+              "flag_delta_vs_human": 0.2333
+            },
+            "radar": {
+              "auroc": 0.6189,
+              "dist": 0.1189,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.3672,
+              "dist": 0.1328,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": -0.0333
+            },
+            "binoculars": {
+              "auroc": 0.4122,
+              "dist": 0.0878,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.535,
+              "dist": 0.035,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": -0.1
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.6344,
+              "dist": 0.1344,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5122,
+              "dist": 0.0122,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.6767,
+              "dist": 0.1767,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": -0.0333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.6956,
+              "dist": 0.1956,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7278,
+              "dist": 0.2278,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5667,
+              "dist": 0.0667,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.2928,
+          "g2_mean_dist": 0.1346,
+          "g2_n_det_within_0p10": 4,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.6482,
+            "emb": 0.6333,
+            "ensemble": 0.6531,
+            "ensemble_sd": 0.0154,
+            "dist": 0.1531,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 110
+          }
+        },
+        "pub-trump": {
+          "n": 30,
+          "median_words": 195.0,
+          "length_ratio_vs_human": 1.096,
+          "coherence_pass_pct": 83.3,
+          "ppl_median": 16.783,
+          "ppl_ratio_vs_human": 0.9,
+          "brief_specifics_coverage": 0.9449,
+          "brief_line_coverage": 0.3921,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 80.0,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.6111,
+              "dist": 0.1111,
+              "flag_rate": 0.8333,
+              "flag_delta_vs_human": 0.1667
+            },
+            "radar": {
+              "auroc": 0.5167,
+              "dist": 0.0167,
+              "flag_rate": 0.2,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fdg_27b": {
+              "auroc": 0.5944,
+              "dist": 0.0944,
+              "flag_rate": 0.7,
+              "flag_delta_vs_human": 0.0667
+            },
+            "binoculars": {
+              "auroc": 0.2711,
+              "dist": 0.2289,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.4811,
+              "dist": 0.0189,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.4256,
+              "dist": 0.0744,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.4378,
+              "dist": 0.0622,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": -0.2333
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5756,
+              "dist": 0.0756,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5267,
+              "dist": 0.0267,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.5656,
+              "dist": 0.0656,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.6744,
+              "dist": 0.1744,
+              "flag_rate": 0.5667,
+              "flag_delta_vs_human": 0.2333
+            }
+          },
+          "g2_max_dist": 0.2289,
+          "g2_mean_dist": 0.0863,
+          "g2_n_det_within_0p10": 8,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.8164,
+            "emb": 0.6418,
+            "ensemble": 0.8131,
+            "ensemble_sd": 0.0164,
+            "dist": 0.3131,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 104
+          }
+        }
+      },
+      "mean": {
+        "coherence_pass_pct": 87.34,
+        "ppl_ratio_vs_human": 0.8524,
+        "brief_specifics_coverage": 0.795,
+        "fabricated_specifics_rate": 0.0283,
+        "facts_pass_pct": 44.0,
+        "no_invented_pct": 86.66,
+        "slot_false_positive_rate": 0.0,
+        "copy8_doc_rate": 0.02,
+        "g2_max_dist": 0.3592,
+        "g2_mean_dist": 0.1859,
+        "length_ratio_vs_human": 1.0946,
+        "g1_auroc": 0.8537,
+        "g1_dist": 0.3537,
+        "g1_max_dist": 0.4562
+      }
+    },
+    "M2_JOINT_Bo16": {
+      "overall": {
+        "n": 150,
+        "median_words": 349.0,
+        "coherence_5check": {
+          "publishable_pass_pct": 90.67,
+          "c1_ppl_pass_pct": 99.33,
+          "c2_adherence_pass_pct": 96.0,
+          "c3_coherence_pass_pct": 98.67,
+          "c4_script_purity_pass_pct": 100.0,
+          "c5_fact_grounding_pass_pct": 96.67,
+          "median_ppl": 23.14,
+          "mean_kw_recall": 0.5884,
+          "mean_sem_cos": 0.722,
+          "fail_check_counts": {
+            "adherence": 6,
+            "factlock": 5,
+            "coherence": 2,
+            "ppl": 1
+          }
+        },
+        "ring2": {
+          "desklib_pass_pct": 38.0,
+          "desklib_auroc": 0.8205,
+          "radar_pass_pct": 94.67,
+          "radar_auroc": 0.5714,
+          "fdg_pass_pct": 55.33,
+          "bino_pass_pct": 98.0,
+          "all4_bo1_pass_pct": 26.67,
+          "acct20_desklib_auroc": 0.9997,
+          "acct20_radar_auroc": 0.7264
+        },
+        "TRUE_publishable": {
+          "true_pub_ring2_all4_pct": 25.33,
+          "true_pub_wall7_1pct_pct": 76.67,
+          "true_pub_wall7_5pct_pct": 54.67,
+          "true_pub_ring2_count": "38/150",
+          "true_pub_wall7_1pct_count": "115/150"
+        },
+        "wall_v2": {
+          "all7_unanimous_1pct_pct": 85.33,
+          "all7_unanimous_5pct_pct": 59.33,
+          "per_detector_1pct_pct": {
+            "rasbt-modernbert-8k": 98.0,
+            "georgedrayson-modernbert-raid-mage": 100.0,
+            "aicodexlab-modernbert-8k": 100.0,
+            "tropa-mini-deberta-v3": 100.0,
+            "fakespot-roberta-shortform": 99.33,
+            "mayzhou-e5-small-semantic": 94.0,
+            "fast-detectgpt-gptneo125m": 92.67
+          },
+          "per_detector_5pct_pct": {
+            "rasbt-modernbert-8k": 97.33,
+            "georgedrayson-modernbert-raid-mage": 98.0,
+            "aicodexlab-modernbert-8k": 98.67,
+            "tropa-mini-deberta-v3": 93.33,
+            "fakespot-roberta-shortform": 97.33,
+            "mayzhou-e5-small-semantic": 80.67,
+            "fast-detectgpt-gptneo125m": 82.67
+          },
+          "whole_account_4det_pass_1pct": "3/4",
+          "whole_account_4det_pass_5pct": "3/4"
+        }
+      },
+      "by_author": {
+        "se-acct-10799424": {
+          "n": 30,
+          "median_words": 452.0,
+          "length_ratio_vs_human": 1.054,
+          "coherence_pass_pct": 96.7,
+          "ppl_median": 30.396,
+          "ppl_ratio_vs_human": 0.675,
+          "brief_specifics_coverage": 0.7414,
+          "brief_line_coverage": 0.4919,
+          "fabricated_specifics_rate": 0.0143,
+          "fabricated_per_doc": 0.07,
+          "facts_pass_pct": 43.3,
+          "no_invented_pct": 93.3,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9978,
+              "dist": 0.4978,
+              "flag_rate": 0.7,
+              "flag_delta_vs_human": 0.7
+            },
+            "radar": {
+              "auroc": 0.6372,
+              "dist": 0.1372,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.1
+            },
+            "fdg_27b": {
+              "auroc": 0.8922,
+              "dist": 0.3922,
+              "flag_rate": 0.8,
+              "flag_delta_vs_human": 0.6
+            },
+            "binoculars": {
+              "auroc": 0.07,
+              "dist": 0.43,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.2233,
+              "dist": 0.2767,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5383,
+              "dist": 0.0383,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.395,
+              "dist": 0.105,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9283,
+              "dist": 0.4283,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.8778,
+              "dist": 0.3778,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7467,
+              "dist": 0.2467,
+              "flag_rate": 0.3667,
+              "flag_delta_vs_human": 0.2
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.8433,
+              "dist": 0.3433,
+              "flag_rate": 0.2333,
+              "flag_delta_vs_human": 0.2333
+            }
+          },
+          "g2_max_dist": 0.4978,
+          "g2_mean_dist": 0.2976,
+          "g2_n_det_within_0p10": 1,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9673,
+            "emb": 0.8042,
+            "ensemble": 0.9689,
+            "ensemble_sd": 0.0078,
+            "dist": 0.4689,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 236
+          }
+        },
+        "se-acct-5566": {
+          "n": 30,
+          "median_words": 456.5,
+          "length_ratio_vs_human": 1.055,
+          "coherence_pass_pct": 93.3,
+          "ppl_median": 26.607,
+          "ppl_ratio_vs_human": 0.851,
+          "brief_specifics_coverage": 0.8608,
+          "brief_line_coverage": 0.227,
+          "fabricated_specifics_rate": 0.0125,
+          "fabricated_per_doc": 0.03,
+          "facts_pass_pct": 70.0,
+          "no_invented_pct": 96.7,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00017,
+          "g2": {
+            "desklib": {
+              "auroc": 0.99,
+              "dist": 0.49,
+              "flag_rate": 0.6333,
+              "flag_delta_vs_human": 0.6333
+            },
+            "radar": {
+              "auroc": 0.6828,
+              "dist": 0.1828,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.8144,
+              "dist": 0.3144,
+              "flag_rate": 0.7667,
+              "flag_delta_vs_human": 0.4667
+            },
+            "binoculars": {
+              "auroc": 0.0844,
+              "dist": 0.4156,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.6772,
+              "dist": 0.1772,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.6289,
+              "dist": 0.1289,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5783,
+              "dist": 0.0783,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9567,
+              "dist": 0.4567,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.1
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.7567,
+              "dist": 0.2567,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7467,
+              "dist": 0.2467,
+              "flag_rate": 0.5,
+              "flag_delta_vs_human": 0.2
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.7711,
+              "dist": 0.2711,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.1333
+            }
+          },
+          "g2_max_dist": 0.49,
+          "g2_mean_dist": 0.2744,
+          "g2_n_det_within_0p10": 1,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9511,
+            "emb": 0.6216,
+            "ensemble": 0.9393,
+            "ensemble_sd": 0.0063,
+            "dist": 0.4393,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 236
+          }
+        },
+        "vert-kagan": {
+          "n": 30,
+          "median_words": 390.0,
+          "length_ratio_vs_human": 1.149,
+          "coherence_pass_pct": 80.0,
+          "ppl_median": 24.251,
+          "ppl_ratio_vs_human": 0.943,
+          "brief_specifics_coverage": 0.6255,
+          "brief_line_coverage": 0.7481,
+          "fabricated_specifics_rate": 0.0299,
+          "fabricated_per_doc": 0.47,
+          "facts_pass_pct": 16.7,
+          "no_invented_pct": 83.3,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00019,
+          "g2": {
+            "desklib": {
+              "auroc": 0.8089,
+              "dist": 0.3089,
+              "flag_rate": 0.7,
+              "flag_delta_vs_human": 0.5
+            },
+            "radar": {
+              "auroc": 0.5594,
+              "dist": 0.0594,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.45,
+              "dist": 0.05,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "binoculars": {
+              "auroc": 0.245,
+              "dist": 0.255,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.46,
+              "dist": 0.04,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0333
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.4611,
+              "dist": 0.0389,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.3767,
+              "dist": 0.1233,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.6956,
+              "dist": 0.1956,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5533,
+              "dist": 0.0533,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7167,
+              "dist": 0.2167,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.6,
+              "dist": 0.1,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.3089,
+          "g2_mean_dist": 0.131,
+          "g2_n_det_within_0p10": 6,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9033,
+            "emb": 0.8171,
+            "ensemble": 0.9191,
+            "ensemble_sd": 0.0121,
+            "dist": 0.4191,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 191
+          }
+        },
+        "vert-scalia": {
+          "n": 30,
+          "median_words": 222.0,
+          "length_ratio_vs_human": 1.11,
+          "coherence_pass_pct": 93.3,
+          "ppl_median": 20.995,
+          "ppl_ratio_vs_human": 1.041,
+          "brief_specifics_coverage": 0.819,
+          "brief_line_coverage": 0.7794,
+          "fabricated_specifics_rate": 0.0028,
+          "fabricated_per_doc": 0.03,
+          "facts_pass_pct": 36.7,
+          "no_invented_pct": 96.7,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.7744,
+              "dist": 0.2744,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.2
+            },
+            "radar": {
+              "auroc": 0.6006,
+              "dist": 0.1006,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.2894,
+              "dist": 0.2106,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": -0.1
+            },
+            "binoculars": {
+              "auroc": 0.5022,
+              "dist": 0.0022,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.5044,
+              "dist": 0.0044,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": -0.1
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5933,
+              "dist": 0.0933,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5106,
+              "dist": 0.0106,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.6767,
+              "dist": 0.1767,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.6239,
+              "dist": 0.1239,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.6578,
+              "dist": 0.1578,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.51,
+              "dist": 0.01,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.2744,
+          "g2_mean_dist": 0.1059,
+          "g2_n_det_within_0p10": 5,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.6742,
+            "emb": 0.6216,
+            "ensemble": 0.6813,
+            "ensemble_sd": 0.0507,
+            "dist": 0.1813,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 111
+          }
+        },
+        "pub-trump": {
+          "n": 30,
+          "median_words": 187.5,
+          "length_ratio_vs_human": 1.053,
+          "coherence_pass_pct": 90.0,
+          "ppl_median": 16.82,
+          "ppl_ratio_vs_human": 0.902,
+          "brief_specifics_coverage": 0.937,
+          "brief_line_coverage": 0.4086,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 73.3,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00017,
+          "g2": {
+            "desklib": {
+              "auroc": 0.5956,
+              "dist": 0.0956,
+              "flag_rate": 0.7667,
+              "flag_delta_vs_human": 0.1
+            },
+            "radar": {
+              "auroc": 0.52,
+              "dist": 0.02,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.5244,
+              "dist": 0.0244,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": -0.0333
+            },
+            "binoculars": {
+              "auroc": 0.3517,
+              "dist": 0.1483,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.4822,
+              "dist": 0.0178,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.4239,
+              "dist": 0.0761,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.4389,
+              "dist": 0.0611,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": -0.2
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5289,
+              "dist": 0.0289,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": -0.0333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5311,
+              "dist": 0.0311,
+              "flag_rate": 0.1333,
+              "flag_delta_vs_human": 0.0667
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.5678,
+              "dist": 0.0678,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": -0.0333
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.6056,
+              "dist": 0.1056,
+              "flag_rate": 0.4667,
+              "flag_delta_vs_human": 0.1333
+            }
+          },
+          "g2_max_dist": 0.1483,
+          "g2_mean_dist": 0.0615,
+          "g2_n_det_within_0p10": 9,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.7804,
+            "emb": 0.5929,
+            "ensemble": 0.7678,
+            "ensemble_sd": 0.0131,
+            "dist": 0.2678,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 101
+          }
+        }
+      },
+      "mean": {
+        "coherence_pass_pct": 90.66,
+        "ppl_ratio_vs_human": 0.8824,
+        "brief_specifics_coverage": 0.7967,
+        "fabricated_specifics_rate": 0.0119,
+        "facts_pass_pct": 48.0,
+        "no_invented_pct": 94.0,
+        "slot_false_positive_rate": 0.0,
+        "copy8_doc_rate": 0.02,
+        "g2_max_dist": 0.3439,
+        "g2_mean_dist": 0.1741,
+        "length_ratio_vs_human": 1.0842,
+        "g1_auroc": 0.8553,
+        "g1_dist": 0.3553,
+        "g1_max_dist": 0.4689
+      }
+    },
+    "DPO_JOINT_Bo8": {
+      "overall": {
+        "n": 150,
+        "median_words": 324.5,
+        "coherence_5check": {
+          "publishable_pass_pct": 86.0,
+          "c1_ppl_pass_pct": 98.67,
+          "c2_adherence_pass_pct": 93.33,
+          "c3_coherence_pass_pct": 98.0,
+          "c4_script_purity_pass_pct": 100.0,
+          "c5_fact_grounding_pass_pct": 94.67,
+          "median_ppl": 23.35,
+          "mean_kw_recall": 0.5894,
+          "mean_sem_cos": 0.7341,
+          "fail_check_counts": {
+            "adherence": 10,
+            "factlock": 8,
+            "coherence": 3,
+            "ppl": 2
+          }
+        },
+        "ring2": {
+          "desklib_pass_pct": 45.33,
+          "desklib_auroc": 0.8112,
+          "radar_pass_pct": 91.33,
+          "radar_auroc": 0.613,
+          "fdg_pass_pct": 54.67,
+          "bino_pass_pct": 98.67,
+          "all4_bo1_pass_pct": 29.33,
+          "acct20_desklib_auroc": 0.9992,
+          "acct20_radar_auroc": 0.8722
+        },
+        "TRUE_publishable": {
+          "true_pub_ring2_all4_pct": 24.67,
+          "true_pub_wall7_1pct_pct": 73.33,
+          "true_pub_wall7_5pct_pct": 50.0,
+          "true_pub_ring2_count": "37/150",
+          "true_pub_wall7_1pct_count": "110/150"
+        },
+        "wall_v2": {
+          "all7_unanimous_1pct_pct": 85.33,
+          "all7_unanimous_5pct_pct": 58.0,
+          "per_detector_1pct_pct": {
+            "rasbt-modernbert-8k": 99.33,
+            "georgedrayson-modernbert-raid-mage": 100.0,
+            "aicodexlab-modernbert-8k": 99.33,
+            "tropa-mini-deberta-v3": 100.0,
+            "fakespot-roberta-shortform": 99.33,
+            "mayzhou-e5-small-semantic": 93.33,
+            "fast-detectgpt-gptneo125m": 92.0
+          },
+          "per_detector_5pct_pct": {
+            "rasbt-modernbert-8k": 96.0,
+            "georgedrayson-modernbert-raid-mage": 98.0,
+            "aicodexlab-modernbert-8k": 98.67,
+            "tropa-mini-deberta-v3": 94.67,
+            "fakespot-roberta-shortform": 96.0,
+            "mayzhou-e5-small-semantic": 83.33,
+            "fast-detectgpt-gptneo125m": 78.67
+          },
+          "whole_account_4det_pass_1pct": "4/4",
+          "whole_account_4det_pass_5pct": "4/4"
+        }
+      },
+      "by_author": {
+        "se-acct-10799424": {
+          "n": 30,
+          "median_words": 444.0,
+          "length_ratio_vs_human": 1.035,
+          "coherence_pass_pct": 93.3,
+          "ppl_median": 29.09,
+          "ppl_ratio_vs_human": 0.646,
+          "brief_specifics_coverage": 0.7529,
+          "brief_line_coverage": 0.5291,
+          "fabricated_specifics_rate": 0.0301,
+          "fabricated_per_doc": 0.13,
+          "facts_pass_pct": 50.0,
+          "no_invented_pct": 90.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9989,
+              "dist": 0.4989,
+              "flag_rate": 0.5,
+              "flag_delta_vs_human": 0.5
+            },
+            "radar": {
+              "auroc": 0.6833,
+              "dist": 0.1833,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.1
+            },
+            "fdg_27b": {
+              "auroc": 0.9011,
+              "dist": 0.4011,
+              "flag_rate": 0.8333,
+              "flag_delta_vs_human": 0.6333
+            },
+            "binoculars": {
+              "auroc": 0.0878,
+              "dist": 0.4122,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.2261,
+              "dist": 0.2739,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5367,
+              "dist": 0.0367,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.4122,
+              "dist": 0.0878,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9544,
+              "dist": 0.4544,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.8767,
+              "dist": 0.3767,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7044,
+              "dist": 0.2044,
+              "flag_rate": 0.2333,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.8667,
+              "dist": 0.3667,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.3
+            }
+          },
+          "g2_max_dist": 0.4989,
+          "g2_mean_dist": 0.2996,
+          "g2_n_det_within_0p10": 2,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.9551,
+            "emb": 0.7978,
+            "ensemble": 0.9509,
+            "ensemble_sd": 0.0083,
+            "dist": 0.4509,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 233
+          }
+        },
+        "se-acct-5566": {
+          "n": 30,
+          "median_words": 443.0,
+          "length_ratio_vs_human": 1.024,
+          "coherence_pass_pct": 86.7,
+          "ppl_median": 24.569,
+          "ppl_ratio_vs_human": 0.786,
+          "brief_specifics_coverage": 0.8481,
+          "brief_line_coverage": 0.3275,
+          "fabricated_specifics_rate": 0.0349,
+          "fabricated_per_doc": 0.1,
+          "facts_pass_pct": 73.3,
+          "no_invented_pct": 93.3,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00015,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9933,
+              "dist": 0.4933,
+              "flag_rate": 0.6333,
+              "flag_delta_vs_human": 0.6333
+            },
+            "radar": {
+              "auroc": 0.7267,
+              "dist": 0.2267,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fdg_27b": {
+              "auroc": 0.7911,
+              "dist": 0.2911,
+              "flag_rate": 0.6667,
+              "flag_delta_vs_human": 0.3667
+            },
+            "binoculars": {
+              "auroc": 0.0867,
+              "dist": 0.4133,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.6217,
+              "dist": 0.1217,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5967,
+              "dist": 0.0967,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.6439,
+              "dist": 0.1439,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9411,
+              "dist": 0.4411,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.8311,
+              "dist": 0.3311,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7744,
+              "dist": 0.2744,
+              "flag_rate": 0.5667,
+              "flag_delta_vs_human": 0.2667
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.7844,
+              "dist": 0.2844,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.2667
+            }
+          },
+          "g2_max_dist": 0.4933,
+          "g2_mean_dist": 0.2834,
+          "g2_n_det_within_0p10": 1,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.8867,
+            "emb": 0.6182,
+            "ensemble": 0.8782,
+            "ensemble_sd": 0.0159,
+            "dist": 0.3782,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 228
+          }
+        },
+        "vert-kagan": {
+          "n": 30,
+          "median_words": 352.5,
+          "length_ratio_vs_human": 1.038,
+          "coherence_pass_pct": 76.7,
+          "ppl_median": 23.988,
+          "ppl_ratio_vs_human": 0.932,
+          "brief_specifics_coverage": 0.7114,
+          "brief_line_coverage": 0.7007,
+          "fabricated_specifics_rate": 0.0243,
+          "fabricated_per_doc": 0.43,
+          "facts_pass_pct": 16.7,
+          "no_invented_pct": 80.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00016,
+          "g2": {
+            "desklib": {
+              "auroc": 0.7633,
+              "dist": 0.2633,
+              "flag_rate": 0.5667,
+              "flag_delta_vs_human": 0.3667
+            },
+            "radar": {
+              "auroc": 0.7228,
+              "dist": 0.2228,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.4222,
+              "dist": 0.0778,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "binoculars": {
+              "auroc": 0.2622,
+              "dist": 0.2378,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.4856,
+              "dist": 0.0144,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": -0.0333
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5761,
+              "dist": 0.0761,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5222,
+              "dist": 0.0222,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.6389,
+              "dist": 0.1389,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.6856,
+              "dist": 0.1856,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.6222,
+              "dist": 0.1222,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5811,
+              "dist": 0.0811,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.2633,
+          "g2_mean_dist": 0.1311,
+          "g2_n_det_within_0p10": 5,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.8816,
+            "emb": 0.7793,
+            "ensemble": 0.892,
+            "ensemble_sd": 0.0155,
+            "dist": 0.392,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 189
+          }
+        },
+        "vert-scalia": {
+          "n": 30,
+          "median_words": 197.0,
+          "length_ratio_vs_human": 0.985,
+          "coherence_pass_pct": 86.7,
+          "ppl_median": 20.64,
+          "ppl_ratio_vs_human": 1.023,
+          "brief_specifics_coverage": 0.8005,
+          "brief_line_coverage": 0.8267,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 30.0,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.7267,
+              "dist": 0.2267,
+              "flag_rate": 0.2667,
+              "flag_delta_vs_human": 0.1667
+            },
+            "radar": {
+              "auroc": 0.685,
+              "dist": 0.185,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.3444,
+              "dist": 0.1556,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": -0.0333
+            },
+            "binoculars": {
+              "auroc": 0.3911,
+              "dist": 0.1089,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.4978,
+              "dist": 0.0022,
+              "flag_rate": 0.1667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5822,
+              "dist": 0.0822,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5311,
+              "dist": 0.0311,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5967,
+              "dist": 0.0967,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5717,
+              "dist": 0.0717,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.4711,
+              "dist": 0.0289,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.4867,
+              "dist": 0.0133,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            }
+          },
+          "g2_max_dist": 0.2267,
+          "g2_mean_dist": 0.0911,
+          "g2_n_det_within_0p10": 7,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.7438,
+            "emb": 0.6413,
+            "ensemble": 0.7447,
+            "ensemble_sd": 0.0254,
+            "dist": 0.2447,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 106
+          }
+        },
+        "pub-trump": {
+          "n": 30,
+          "median_words": 164.5,
+          "length_ratio_vs_human": 0.924,
+          "coherence_pass_pct": 86.7,
+          "ppl_median": 18.242,
+          "ppl_ratio_vs_human": 0.978,
+          "brief_specifics_coverage": 0.9213,
+          "brief_line_coverage": 0.4071,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 66.7,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00042,
+          "g2": {
+            "desklib": {
+              "auroc": 0.6056,
+              "dist": 0.1056,
+              "flag_rate": 0.7667,
+              "flag_delta_vs_human": 0.1
+            },
+            "radar": {
+              "auroc": 0.5833,
+              "dist": 0.0833,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.1333
+            },
+            "fdg_27b": {
+              "auroc": 0.485,
+              "dist": 0.015,
+              "flag_rate": 0.6333,
+              "flag_delta_vs_human": 0.0
+            },
+            "binoculars": {
+              "auroc": 0.2944,
+              "dist": 0.2056,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.4178,
+              "dist": 0.0822,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.3122,
+              "dist": 0.1878,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5211,
+              "dist": 0.0211,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": -0.1667
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5956,
+              "dist": 0.0956,
+              "flag_rate": 0.1333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5878,
+              "dist": 0.0878,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.6478,
+              "dist": 0.1478,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": -0.1
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5622,
+              "dist": 0.0622,
+              "flag_rate": 0.4333,
+              "flag_delta_vs_human": 0.1
+            }
+          },
+          "g2_max_dist": 0.2056,
+          "g2_mean_dist": 0.0995,
+          "g2_n_det_within_0p10": 7,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.6847,
+            "emb": 0.5562,
+            "ensemble": 0.6764,
+            "ensemble_sd": 0.0471,
+            "dist": 0.1764,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 88
+          }
+        }
+      },
+      "mean": {
+        "coherence_pass_pct": 86.02,
+        "ppl_ratio_vs_human": 0.873,
+        "brief_specifics_coverage": 0.8068,
+        "fabricated_specifics_rate": 0.0179,
+        "facts_pass_pct": 47.34,
+        "no_invented_pct": 92.66,
+        "slot_false_positive_rate": 0.0,
+        "copy8_doc_rate": 0.02,
+        "g2_max_dist": 0.3376,
+        "g2_mean_dist": 0.1809,
+        "length_ratio_vs_human": 1.0012,
+        "g1_auroc": 0.8284,
+        "g1_dist": 0.3284,
+        "g1_max_dist": 0.4509
+      }
+    },
+    "DPO_JOINT_Bo16": {
+      "overall": {
+        "n": 150,
+        "median_words": 332.0,
+        "coherence_5check": {
+          "publishable_pass_pct": 90.0,
+          "c1_ppl_pass_pct": 98.67,
+          "c2_adherence_pass_pct": 94.67,
+          "c3_coherence_pass_pct": 100.0,
+          "c4_script_purity_pass_pct": 99.33,
+          "c5_fact_grounding_pass_pct": 96.67,
+          "median_ppl": 23.3,
+          "mean_kw_recall": 0.5886,
+          "mean_sem_cos": 0.7317,
+          "fail_check_counts": {
+            "adherence": 8,
+            "factlock": 5,
+            "ppl": 2,
+            "script": 1
+          }
+        },
+        "ring2": {
+          "desklib_pass_pct": 44.67,
+          "desklib_auroc": 0.8002,
+          "radar_pass_pct": 89.33,
+          "radar_auroc": 0.6199,
+          "fdg_pass_pct": 60.67,
+          "bino_pass_pct": 99.33,
+          "all4_bo1_pass_pct": 32.0,
+          "acct20_desklib_auroc": 0.9993,
+          "acct20_radar_auroc": 0.9237
+        },
+        "TRUE_publishable": {
+          "true_pub_ring2_all4_pct": 28.67,
+          "true_pub_wall7_1pct_pct": 77.33,
+          "true_pub_wall7_5pct_pct": 54.0,
+          "true_pub_ring2_count": "43/150",
+          "true_pub_wall7_1pct_count": "116/150"
+        },
+        "wall_v2": {
+          "all7_unanimous_1pct_pct": 84.0,
+          "all7_unanimous_5pct_pct": 58.67,
+          "per_detector_1pct_pct": {
+            "rasbt-modernbert-8k": 99.33,
+            "georgedrayson-modernbert-raid-mage": 100.0,
+            "aicodexlab-modernbert-8k": 98.67,
+            "tropa-mini-deberta-v3": 98.67,
+            "fakespot-roberta-shortform": 98.67,
+            "mayzhou-e5-small-semantic": 94.67,
+            "fast-detectgpt-gptneo125m": 91.33
+          },
+          "per_detector_5pct_pct": {
+            "rasbt-modernbert-8k": 96.67,
+            "georgedrayson-modernbert-raid-mage": 98.67,
+            "aicodexlab-modernbert-8k": 98.67,
+            "tropa-mini-deberta-v3": 94.67,
+            "fakespot-roberta-shortform": 96.0,
+            "mayzhou-e5-small-semantic": 82.0,
+            "fast-detectgpt-gptneo125m": 80.67
+          },
+          "whole_account_4det_pass_1pct": "4/4",
+          "whole_account_4det_pass_5pct": "4/4"
+        }
+      },
+      "by_author": {
+        "se-acct-10799424": {
+          "n": 30,
+          "median_words": 486.5,
+          "length_ratio_vs_human": 1.134,
+          "coherence_pass_pct": 93.3,
+          "ppl_median": 29.101,
+          "ppl_ratio_vs_human": 0.646,
+          "brief_specifics_coverage": 0.7471,
+          "brief_line_coverage": 0.6071,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 53.3,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9978,
+              "dist": 0.4978,
+              "flag_rate": 0.5333,
+              "flag_delta_vs_human": 0.5333
+            },
+            "radar": {
+              "auroc": 0.6933,
+              "dist": 0.1933,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.1
+            },
+            "fdg_27b": {
+              "auroc": 0.8311,
+              "dist": 0.3311,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": 0.4
+            },
+            "binoculars": {
+              "auroc": 0.0811,
+              "dist": 0.4189,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.2311,
+              "dist": 0.2689,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5211,
+              "dist": 0.0211,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.4383,
+              "dist": 0.0617,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9406,
+              "dist": 0.4406,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.8633,
+              "dist": 0.3633,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7444,
+              "dist": 0.2444,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.1333
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.8189,
+              "dist": 0.3189,
+              "flag_rate": 0.2,
+              "flag_delta_vs_human": 0.2
+            }
+          },
+          "g2_max_dist": 0.4978,
+          "g2_mean_dist": 0.2873,
+          "g2_n_det_within_0p10": 2,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.8933,
+            "emb": 0.7284,
+            "ensemble": 0.8816,
+            "ensemble_sd": 0.0116,
+            "dist": 0.3816,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 234
+          }
+        },
+        "se-acct-5566": {
+          "n": 30,
+          "median_words": 449.5,
+          "length_ratio_vs_human": 1.039,
+          "coherence_pass_pct": 90.0,
+          "ppl_median": 24.48,
+          "ppl_ratio_vs_human": 0.783,
+          "brief_specifics_coverage": 0.8608,
+          "brief_line_coverage": 0.3486,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 76.7,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00015,
+          "g2": {
+            "desklib": {
+              "auroc": 0.9878,
+              "dist": 0.4878,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": 0.6
+            },
+            "radar": {
+              "auroc": 0.7644,
+              "dist": 0.2644,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0667
+            },
+            "fdg_27b": {
+              "auroc": 0.76,
+              "dist": 0.26,
+              "flag_rate": 0.6667,
+              "flag_delta_vs_human": 0.3667
+            },
+            "binoculars": {
+              "auroc": 0.1167,
+              "dist": 0.3833,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.6417,
+              "dist": 0.1417,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5978,
+              "dist": 0.0978,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.7072,
+              "dist": 0.2072,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.9656,
+              "dist": 0.4656,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.8467,
+              "dist": 0.3467,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.7456,
+              "dist": 0.2456,
+              "flag_rate": 0.5667,
+              "flag_delta_vs_human": 0.2667
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.7778,
+              "dist": 0.2778,
+              "flag_rate": 0.3,
+              "flag_delta_vs_human": 0.2667
+            }
+          },
+          "g2_max_dist": 0.4878,
+          "g2_mean_dist": 0.2889,
+          "g2_n_det_within_0p10": 1,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.906,
+            "emb": 0.5584,
+            "ensemble": 0.8907,
+            "ensemble_sd": 0.0139,
+            "dist": 0.3907,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 231
+          }
+        },
+        "vert-kagan": {
+          "n": 30,
+          "median_words": 353.5,
+          "length_ratio_vs_human": 1.041,
+          "coherence_pass_pct": 83.3,
+          "ppl_median": 23.345,
+          "ppl_ratio_vs_human": 0.907,
+          "brief_specifics_coverage": 0.7436,
+          "brief_line_coverage": 0.7839,
+          "fabricated_specifics_rate": 0.0108,
+          "fabricated_per_doc": 0.2,
+          "facts_pass_pct": 16.7,
+          "no_invented_pct": 86.7,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00016,
+          "g2": {
+            "desklib": {
+              "auroc": 0.7556,
+              "dist": 0.2556,
+              "flag_rate": 0.5,
+              "flag_delta_vs_human": 0.3
+            },
+            "radar": {
+              "auroc": 0.6694,
+              "dist": 0.1694,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.4456,
+              "dist": 0.0544,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0
+            },
+            "binoculars": {
+              "auroc": 0.2078,
+              "dist": 0.2922,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.465,
+              "dist": 0.035,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": -0.0333
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.5456,
+              "dist": 0.0456,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.4972,
+              "dist": 0.0028,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.6278,
+              "dist": 0.1278,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.6483,
+              "dist": 0.1483,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.5911,
+              "dist": 0.0911,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.5733,
+              "dist": 0.0733,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            }
+          },
+          "g2_max_dist": 0.2922,
+          "g2_mean_dist": 0.1178,
+          "g2_n_det_within_0p10": 6,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.7971,
+            "emb": 0.7287,
+            "ensemble": 0.818,
+            "ensemble_sd": 0.0357,
+            "dist": 0.318,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 189
+          }
+        },
+        "vert-scalia": {
+          "n": 30,
+          "median_words": 198.0,
+          "length_ratio_vs_human": 0.99,
+          "coherence_pass_pct": 93.3,
+          "ppl_median": 20.54,
+          "ppl_ratio_vs_human": 1.018,
+          "brief_specifics_coverage": 0.8422,
+          "brief_line_coverage": 0.8183,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 36.7,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0,
+          "copy8_ngram_frac_mean": 0.0,
+          "g2": {
+            "desklib": {
+              "auroc": 0.6989,
+              "dist": 0.1989,
+              "flag_rate": 0.3333,
+              "flag_delta_vs_human": 0.2333
+            },
+            "radar": {
+              "auroc": 0.6956,
+              "dist": 0.1956,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fdg_27b": {
+              "auroc": 0.325,
+              "dist": 0.175,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": -0.0333
+            },
+            "binoculars": {
+              "auroc": 0.3778,
+              "dist": 0.1222,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.5228,
+              "dist": 0.0228,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": -0.0333
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.6578,
+              "dist": 0.1578,
+              "flag_rate": 0.0667,
+              "flag_delta_vs_human": 0.0333
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5722,
+              "dist": 0.0722,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.6167,
+              "dist": 0.1167,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.5639,
+              "dist": 0.0639,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.57,
+              "dist": 0.07,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.54,
+              "dist": 0.04,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0333
+            }
+          },
+          "g2_max_dist": 0.1989,
+          "g2_mean_dist": 0.1123,
+          "g2_n_det_within_0p10": 5,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.7518,
+            "emb": 0.6922,
+            "ensemble": 0.764,
+            "ensemble_sd": 0.0212,
+            "dist": 0.264,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 111
+          }
+        },
+        "pub-trump": {
+          "n": 30,
+          "median_words": 173.0,
+          "length_ratio_vs_human": 0.972,
+          "coherence_pass_pct": 90.0,
+          "ppl_median": 18.131,
+          "ppl_ratio_vs_human": 0.972,
+          "brief_specifics_coverage": 0.9213,
+          "brief_line_coverage": 0.3862,
+          "fabricated_specifics_rate": 0.0,
+          "fabricated_per_doc": 0,
+          "facts_pass_pct": 66.7,
+          "no_invented_pct": 100.0,
+          "slot_false_positive_rate": 0.0,
+          "copy8_doc_rate": 0.0333,
+          "copy8_ngram_frac_mean": 0.00042,
+          "g2": {
+            "desklib": {
+              "auroc": 0.6267,
+              "dist": 0.1267,
+              "flag_rate": 0.8,
+              "flag_delta_vs_human": 0.1333
+            },
+            "radar": {
+              "auroc": 0.6289,
+              "dist": 0.1289,
+              "flag_rate": 0.3667,
+              "flag_delta_vs_human": 0.2
+            },
+            "fdg_27b": {
+              "auroc": 0.4644,
+              "dist": 0.0356,
+              "flag_rate": 0.6,
+              "flag_delta_vs_human": -0.0333
+            },
+            "binoculars": {
+              "auroc": 0.2856,
+              "dist": 0.2144,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": 0.0
+            },
+            "rasbt-modernbert-8k": {
+              "auroc": 0.4322,
+              "dist": 0.0678,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "georgedrayson-modernbert-raid-mage": {
+              "auroc": 0.2961,
+              "dist": 0.2039,
+              "flag_rate": 0.0,
+              "flag_delta_vs_human": 0.0
+            },
+            "aicodexlab-modernbert-8k": {
+              "auroc": 0.5589,
+              "dist": 0.0589,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": -0.1667
+            },
+            "tropa-mini-deberta-v3": {
+              "auroc": 0.5489,
+              "dist": 0.0489,
+              "flag_rate": 0.1333,
+              "flag_delta_vs_human": 0.0333
+            },
+            "fakespot-roberta-shortform": {
+              "auroc": 0.6011,
+              "dist": 0.1011,
+              "flag_rate": 0.1,
+              "flag_delta_vs_human": 0.0333
+            },
+            "mayzhou-e5-small-semantic": {
+              "auroc": 0.6267,
+              "dist": 0.1267,
+              "flag_rate": 0.0333,
+              "flag_delta_vs_human": -0.0667
+            },
+            "fast-detectgpt-gptneo125m": {
+              "auroc": 0.57,
+              "dist": 0.07,
+              "flag_rate": 0.4333,
+              "flag_delta_vs_human": 0.1
+            }
+          },
+          "g2_max_dist": 0.2144,
+          "g2_mean_dist": 0.1075,
+          "g2_n_det_within_0p10": 5,
+          "g2_n_det": 11,
+          "g1": {
+            "tfidf": 0.7418,
+            "emb": 0.5878,
+            "ensemble": 0.7476,
+            "ensemble_sd": 0.0473,
+            "dist": 0.2476,
+            "n_pos": 30,
+            "n_neg": 30,
+            "n_chunks": 91
+          }
+        }
+      },
+      "mean": {
+        "coherence_pass_pct": 89.98,
+        "ppl_ratio_vs_human": 0.8652,
+        "brief_specifics_coverage": 0.823,
+        "fabricated_specifics_rate": 0.0022,
+        "facts_pass_pct": 50.02,
+        "no_invented_pct": 97.34,
+        "slot_false_positive_rate": 0.0,
+        "copy8_doc_rate": 0.02,
+        "g2_max_dist": 0.3382,
+        "g2_mean_dist": 0.1828,
+        "length_ratio_vs_human": 1.0352,
+        "g1_auroc": 0.8204,
+        "g1_dist": 0.3204,
+        "g1_max_dist": 0.3907
+      }
+    }
+  },
+  "power_checks": {
+    "se-acct-10799424": {
+      "A_b2_instruct_vs_human_auroc": 0.9929,
+      "A_pass": true,
+      "B_human_halves_auroc_mean": 0.3711,
+      "B_human_halves_auroc_max": 0.6,
+      "B_pass": true
+    },
+    "se-acct-5566": {
+      "A_b2_instruct_vs_human_auroc": 1.0,
+      "A_pass": true,
+      "B_human_halves_auroc_mean": 0.3338,
+      "B_human_halves_auroc_max": 0.5867,
+      "B_pass": true
+    },
+    "vert-kagan": {
+      "A_b2_instruct_vs_human_auroc": 1.0,
+      "A_pass": true,
+      "B_human_halves_auroc_mean": 0.3955,
+      "B_human_halves_auroc_max": 0.6533,
+      "B_pass": true
+    },
+    "vert-scalia": {
+      "A_b2_instruct_vs_human_auroc": 0.9984,
+      "A_pass": true,
+      "B_human_halves_auroc_mean": 0.2618,
+      "B_human_halves_auroc_max": 0.4,
+      "B_pass": true
+    },
+    "pub-trump": {
+      "A_b2_instruct_vs_human_auroc": 0.9798,
+      "A_pass": true,
+      "B_human_halves_auroc_mean": 0.3213,
+      "B_human_halves_auroc_max": 0.5422,
+      "B_pass": true
+    }
+  },
+  "stage0_detectors": {},
+  "probes": {}
+}

@@ -26,6 +26,31 @@ python3 -m coldvoice_bench score airgap_g10_v1 --strace trace.txt --bench bench.
 
 Exit codes: 0 means OK, 1 means a pack or airgap check failed, and 2 means the input is invalid.
 
+## Sealed writing exam, December 2–3, 2026
+
+On 150 unseen briefs from five public-domain or Creative Commons authors, the 9B DPO JOINT model selected one of 16 drafts per brief (Bo16). The scorer counted **0.040 fabrications per document**, compared with **2.148** for the M2_clean baseline, about a **53-fold reduction**. In a separate blind reading of ten items from the exam, the project owner chose the human draft **9/10** times and the baseline once. [Blind results and retractions](MISSES_AND_RETRACTIONS.md)
+
+| Sealed measure (150 documents per arm) | 9B DPO JOINT Bo16 | M2_clean baseline | Human reference |
+|---|---:|---:|---:|
+| Grounding, fabrications per document | 0.040 | 2.148 | 0.000 |
+| Documents with zero scored inventions | 97.3% | 40.0% | 100.0% |
+| Voice realism proxy, Wall-7 pass at 1% | 84.0% | 79.3% | 94.7% |
+| Automated five-check pass | 90.0% | 62.0% | 72.7% |
+
+The grounding scorer uses a vocabulary that includes the held-out reference. A zero means the scorer found no unsupported specifics. Wall-7 requires agreement from seven independent exam detectors at their 1% false-positive operating points. The model scored **10.7 percentage points below the observed human ceiling** on this measure. No AI text classifiers were used in training, mining or candidate selection (`ai_text_classifiers_used: []`).
+
+The five-check rubric applies fixed thresholds even to human prose. For example, a reference can use a fact outside the brief's checklist or express the point in words the adherence check misses. The human references triggered 28 fact-grounding failures and 11 adherence failures, with overlap possible. The blended `TRUE-pub` score counts documents passing both the checklist and Wall-7. DPO passed both on 116/150 (77.3%), humans on 103/150 (68.7%). That difference measures the rubric. We retract the claim that it demonstrates better-than-human writing.
+
+**Posel eval71** uses a separate set of 71 short posts. The mean detector score is on a 0–100 scale. A pass requires a score of at least 50.
+
+| Posel eval71 | Mean score | Pass rate |
+|---|---:|---:|
+| 9B DPO JOINT Bo16 | 53.8 | 63.4% |
+| M2 JOINT Bo8 | 57.1 | 64.8% |
+| Posel dataset human posts | 59.5 | 64.8% |
+
+All 50 entries in the frozen source manifest matched before release. The two exam summary tables and the Posel table are byte-identical to their frozen originals. The public arm record retains the two frozen arm hashes and removes machine paths. From the repository root, run `sha256sum --strict --check SHA256SUMS` to verify the public files. The nested manifest also identifies withheld inputs and draft files by hash. [Frozen receipts and aggregate tables](receipts/2026-12-02-joint/)
+
 ### Optional Track 2 gate
 
 The gate metrics need Jacob Posel's gate code, which is not included. It comes from [poseljacob/Inkling-2-Mini-tweet-v5](https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5), where the licence is listed as MIT. Read `THIRD_PARTY_NOTICES.md` first. Then download the three files and pass their folder:
