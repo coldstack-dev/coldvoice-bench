@@ -41,7 +41,7 @@ class Embedder:
                 h = self.model(**enc).last_hidden_state
             m = enc["attention_mask"].unsqueeze(-1)
             v = torch.nn.functional.normalize((h * m).sum(1) / m.sum(1), dim=-1).float().cpu().numpy()
-            self.cache.update(zip(batch, v))
+            self.cache.update(zip(batch, v, strict=True))
         return np.stack([self.cache[t] for t in texts])
 
 
@@ -52,7 +52,7 @@ def g1_auroc(pos, neg, gpos, gneg, emb, seeds=(0, 1, 2, 3, 4)):
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import roc_auc_score
     from sklearn.model_selection import StratifiedGroupKFold
-    docs = [(t, 1, g) for t, g in zip(pos, gpos)] + [(t, 0, g) for t, g in zip(neg, gneg)]
+    docs = [(t, 1, g) for t, g in zip(pos, gpos, strict=True)] + [(t, 0, g) for t, g in zip(neg, gneg, strict=True)]
     C, Y, G, D = [], [], [], []
     for d, (t, y, g) in enumerate(docs):
         for c in chunks(t):

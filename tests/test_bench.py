@@ -8,7 +8,16 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from coldvoice_bench import airgap, expert, facts, g1, leaderboard, pack, shortform, voice
+from coldvoice_bench import (
+    airgap,
+    expert,
+    facts,
+    g1,
+    leaderboard,
+    pack,
+    shortform,
+    voice,
+)
 from coldvoice_bench.__main__ import main
 from coldvoice_bench.common import DATA, BenchError, load_jsonl
 
@@ -144,7 +153,7 @@ class Shortform(Case):
     def test_copywriter_and_crutch_both_count(self):
         out = self.write("o.jsonl", [{"id": r["id"], "text": "x"} for r in SHORT])
         for code, free in (("copywriter:a", 0.0), ("ai_crutch:a", 0.0), ("other:a", 100.0)):
-            with self.subTest(code), mock.patch.object(shortform, "load_gate", return_value=lambda *_: (0.5, [code])):
+            with self.subTest(code), mock.patch.object(shortform, "load_gate", return_value=lambda *_, c=code: (0.5, [c])):
                 self.assertEqual(shortform.score(out, posel_dir="x")["by_set"]["eval71"]["crutch_free_pct"], free)
 
     def test_missing_outputs_fail_and_bad_probability_is_rejected(self):
@@ -231,6 +240,15 @@ class Pack(Case):
 
     def test_pack_has_no_leaks(self):
         self.assertEqual(pack.leak_errors(), [])
+
+    def test_pack_ignores_dev_cache_directories(self):
+        for cache_dir in (".pytest_cache", ".ruff_cache", ".mypy_cache", ".venv"):
+            p = self.tmp / cache_dir / "binary.bin"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"\x96\xff\xfe\x00binary-cache")
+        self.text("clean.md", "ok")
+        self.assertEqual([str(p.relative_to(self.tmp)) for p in pack.pack_files(self.tmp)], ["clean.md"])
+        self.assertEqual(pack.leak_errors(self.tmp), [])
 
     def test_planted_leaks_are_caught(self):
         planted = {"private writer id": "blo" + "g-someone", "internal path": "/hom" + "e/someone/x",

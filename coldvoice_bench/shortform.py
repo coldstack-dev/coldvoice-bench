@@ -40,7 +40,7 @@ def score(outputs, scores=None, posel_dir=None):
         done = {i for i in ids if texts[i].strip()}
         gate = {i: voice_gate(texts[i], "Spark: " + inputs[i]["spark"]) for i in done} if voice_gate else None
 
-        def free_of(prefix):
+        def free_of(prefix, *, gate=gate, ids=ids):
             return None if gate is None else pct([i in gate and not any(v.startswith(prefix) for v in gate[i][1]) for i in ids])
 
         entry = {

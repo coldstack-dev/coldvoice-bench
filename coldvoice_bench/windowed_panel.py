@@ -87,20 +87,26 @@ def score_texts_with_open_panel(
         [{} for _ in sliding_windows(t)] if windowed else [] for t in texts
     ]
 
+    def _score_batch(items: list[str], *, tok: Any, mdl: Any, spec: DetectorSpec) -> list[float]:
+        out_p: list[float] = []
+        with torch.no_grad():
+            for st in range(0, len(items), 16):
+                batch = tok(
+                    items[st : st + 16],
+                    return_tensors="pt",
+                    truncation=True,
+                    padding=True,
+                    max_length=spec.max_len,
+                ).to(dev)
+                logits = mdl(**batch).logits.float().cpu().tolist()
+                out_p.extend(logits_to_p_human(row, spec) for row in logits)
+        return out_p
+
     for spec in active_specs:
         tok = AutoTokenizer.from_pretrained(spec.repo)
         mdl = AutoModelForSequenceClassification.from_pretrained(spec.repo).to(dev).eval()
 
-        def _score_batch(items: list[str]) -> list[float]:
-            out_p: list[float] = []
-            with torch.no_grad():
-                for st in range(0, len(items), 16):
-                    batch = tok(items[st : st + 16], return_tensors="pt", truncation=True, padding=True, max_length=spec.max_len).to(dev)
-                    logits = mdl(**batch).logits.float().cpu().tolist()
-                    out_p.extend(logits_to_p_human(row, spec) for row in logits)
-            return out_p
-
-        for i, p in enumerate(_score_batch(texts)):
+        for i, p in enumerate(_score_batch(texts, tok=tok, mdl=mdl, spec=spec)):
             per_doc_scores[i][spec.id] = p
 
         if windowed:
@@ -111,7 +117,7 @@ def score_texts_with_open_panel(
                     flat_w.append(wtxt)
                     owners.append((di, wi))
             if flat_w:
-                for (di, wi), p in zip(owners, _score_batch(flat_w)):
+                for (di, wi), p in zip(owners, _score_batch(flat_w, tok=tok, mdl=mdl, spec=spec), strict=True):
                     per_doc_windows[di][wi][spec.id] = p
 
         del mdl
