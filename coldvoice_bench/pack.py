@@ -5,7 +5,7 @@ import re
 from .common import DATA, ROOT, load_jsonl
 
 SUMS = "SHA256SUMS"
-IGNORED_DIRS = {"__pycache__", ".git"}
+IGNORED_DIRS = {"__pycache__", ".git", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".venv"}
 LEAKS = {
     "private writer id": r"\bblo[g]-[a-z0-9]",
     "internal path": r"/(?:hom[e]/[a-z]|mn[t]/[a-z]|sr[v]/[a-z]|vaul[t]/[a-z]|tm[p]/claude)",

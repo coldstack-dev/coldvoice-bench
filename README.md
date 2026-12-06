@@ -13,7 +13,7 @@ A benchmark for local writing models (MIT). It reports each of its four tracks s
 
 ## Run it
 
-You need Python 3.12 or newer. Scoring uses only the standard library. Run these from this folder:
+You need Python 3.10 or newer. Scoring uses only the standard library. Run these from this folder:
 
 ```sh
 python3 -m coldvoice_bench verify-pack

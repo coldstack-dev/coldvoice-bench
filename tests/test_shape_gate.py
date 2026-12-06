@@ -11,7 +11,6 @@ from coldvoice_bench import shape_gate
 from coldvoice_bench.__main__ import main
 from coldvoice_bench.common import BenchError
 
-
 ESSAY = "aaaa bbbb\n\ncccc dddd"
 NOTE = "note"
 

@@ -2,7 +2,15 @@ import json
 import statistics
 from pathlib import Path
 
-from .common import DATA, BenchError, external_scores, is_number, load_jsonl, output_texts, pct
+from .common import (
+    DATA,
+    BenchError,
+    external_scores,
+    is_number,
+    load_jsonl,
+    output_texts,
+    pct,
+)
 from .facts import copies_training_text, specifics_score
 
 TRACK = DATA / "voice_public_v1"
@@ -78,7 +86,7 @@ def score(outputs, scores=None, human_scores=None, g1=None):
             "g1": g1_summary(g1_data[author]) if g1_data is not None else None,
         }
         if ext is not None:
-            def clean(i, group):
+            def clean(i, group, *, facts=facts):
                 return i in facts and not any(
                     flagged(s, ext[i]["detectors"][d]) for d, s in spec.items() if s["group"] == group)
 

@@ -1,7 +1,7 @@
 import hashlib
 import json
 import re
-from functools import lru_cache
+from functools import cache, lru_cache
 
 from .common import DATA
 
@@ -20,7 +20,7 @@ def lower_vocab():
     return frozenset((TRACK / "lower_vocab.txt").read_text(encoding="utf-8").split())
 
 
-@lru_cache(maxsize=None)
+@cache
 def train_grams(author):
     return frozenset(json.loads((TRACK / "copy8_hashes.json").read_text(encoding="utf-8"))[author])
 
