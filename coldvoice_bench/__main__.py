@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import leaderboard, pack, shape_gate
+from . import fact_lock, leaderboard, pack, shape_gate
 from .common import BenchError, load_jsonl
 
 
@@ -51,6 +51,15 @@ def main(argv=None):
     shape.add_argument("--author", required=True)
     shape.add_argument("--format", required=True)
     shape.add_argument("--outputs", type=Path, required=True)
+    fa = cmds.add_parser("fact-audit", help="run signed Fact Lock, Identity-Copy & 8-gram Anti-Copy audit on one JSONL")
+    fa.add_argument("--outputs", type=Path, required=True)
+    fa.add_argument("--arm", default=None)
+    fa.add_argument("--train-corpus", type=Path, default=None)
+    fa.add_argument("--out", type=Path, default=None)
+    ca = cmds.add_parser("compare-arms", help="compare multiple arms/humanizers in one Markdown scoreboard")
+    ca.add_argument("files", nargs="+", type=Path)
+    ca.add_argument("--train-corpus", type=Path, default=None)
+    ca.add_argument("--out", type=Path, default=None)
     a = ap.parse_args(argv)
     try:
         if a.command == "score":
@@ -73,6 +82,34 @@ def main(argv=None):
                        for row in load_jsonl(a.outputs)]
             for result in results:
                 print(json.dumps(result, sort_keys=True))
+            return 0
+        if a.command in ("fact-audit", "compare-arms"):
+            ngrams = None
+            if a.train_corpus is not None:
+                if not a.train_corpus.exists():
+                    raise BenchError(f"--train-corpus not found: {a.train_corpus}")
+                train_texts = [r.get("text") or r.get("target") or "" for r in load_jsonl(a.train_corpus)]
+                ngrams = fact_lock.build_ngram_index(train_texts, n=8)
+            if a.command == "fact-audit":
+                rows = load_jsonl(a.outputs)
+                evaluated = [
+                    {"id": r.get("id", f"doc_{i}"), **fact_lock.evaluate_pair(source_input=r["input"], output_text=r["output"], train_ngrams=ngrams)}
+                    for i, r in enumerate(rows)
+                ]
+                summary = fact_lock.summarize_arm(a.arm or a.outputs.stem, evaluated)
+                if a.out:
+                    a.out.write_text(json.dumps({"summary": summary, "items": evaluated}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+                print(json.dumps(summary, indent=2, sort_keys=True))
+                return 0
+            summaries = []
+            for p in a.files:
+                rows = load_jsonl(p)
+                evaluated = [fact_lock.evaluate_pair(source_input=r["input"], output_text=r["output"], train_ngrams=ngrams) for r in rows]
+                summaries.append(fact_lock.summarize_arm(p.stem, evaluated))
+            md = fact_lock.format_comparison_markdown(summaries)
+            if a.out:
+                a.out.write_text(md + "\n", encoding="utf-8")
+            print(md)
             return 0
         terms = Path(a.denylist).read_text(encoding="utf-8").splitlines() if a.denylist else ()
         errors = pack.verify(terms)
