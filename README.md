@@ -94,3 +94,14 @@ The G1 test also needs numpy, scipy and scikit-learn. It is skipped without them
 - The Cold Voice M2 rows are **not detector-free** and are retired. The M2_clean rows replace them: no detector was used to train or choose that model. `METHODOLOGY.md` also covers the M0 rows.
 - The questions and answers become public when this pack is released. After that, a good score cannot prove that a model never saw them. Say what your model trained on.
 - Read the limits in `METHODOLOGY.md`. Licences are in `DATA_LICENSES.md` and `THIRD_PARTY_NOTICES.md`.
+
+## Part of ColdStack
+
+`coldvoice-bench` is the open evaluation harness for the ColdStack ecosystem:
+
+| Repository | What it provides | Release |
+|---|---|---|
+| [**`ColdStack-dev/coldvoice-compile`**](https://github.com/ColdStack-dev/coldvoice-compile) | Apache-2.0 `~80 ms` zero-GPU `style-card` extractor + private `129 MB` local voice LoRA compiler + offline fail-closed Ed25519 receipt verifier. | [v0.2.2](https://github.com/ColdStack-dev/coldvoice-compile/releases/tag/v0.2.2) |
+| [**`ColdStack-dev/coldstack`**](https://github.com/ColdStack-dev/coldstack) | **ColdMemory** (zero-dep `196`-token local MCP memory, `<25 MB` live `watch --install-service`, Karpathy `llm-wiki` stale detection) + `.cold` cartridge loader & zero-GB Hugging Face GGUF scanner (`cold-cartridge scan --hf`). | [v0.4.3](https://github.com/ColdStack-dev/coldstack/releases/tag/v0.4.3) |
+| [**`ColdStack-dev/cold-cartridges`**](https://github.com/ColdStack-dev/cold-cartridges) | Apache-2.0 signed `.cold` bundles & direct `.adapter.gguf` drop-ins (`diff-patch-v1`, `code-reviewer-v1`, `resume-builder-v4`, `ui-editorial-v1`) with Ed25519 eval receipts. | [v1.2.0](https://github.com/ColdStack-dev/cold-cartridges/releases/tag/v1.2.0) |
+| [**`ColdStack-dev/cold-tools`**](https://github.com/ColdStack-dev/cold-tools) | 8 standalone local CLI safety and ops tools for coding agents (`guard`, `cleaner`, `fix`, `verify`, `rewind`, `release`, `box`, `locker`, `6,150` tests). | [coldstack.dev/tools](https://coldstack.dev/tools) |
