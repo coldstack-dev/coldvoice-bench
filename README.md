@@ -1,6 +1,8 @@
-# ColdVoice-Bench v1.1
+# ColdVoice-Bench v1.2
 
-A benchmark for local writing models. It reports each of its four tracks separately.
+A benchmark for local writing models (MIT). It reports each of its four tracks separately, plus `v1.2` multi-arm comparison (`compare-arms`) with signed Fact Lock, Identity-Copy Jaccard guard, 8-gram Anti-Copy, and sliding-window `WIN_PASS`.
+
+> **Companion Compiler:** Want to compile your own private `129–177 MB` local voice LoRA and verify offline Ed25519 receipts? See **[`ColdStack-dev/coldvoice-compile`](https://github.com/ColdStack-dev/coldvoice-compile)** (`Apache-2.0`).
 
 | Track | Items | What it checks |
 |---|---:|---|
@@ -20,6 +22,7 @@ python3 -m coldvoice_bench score voice_public_v1 --outputs out.jsonl --scores sc
 python3 -m coldvoice_bench score shortform_slop_v1 --outputs out.jsonl --scores scores.jsonl
 python3 -m coldvoice_bench score expert_e1_v1 --outputs answers.jsonl
 python3 -m coldvoice_bench score airgap_g10_v1 --strace trace.txt --bench bench.json
+python3 -m coldvoice_bench compare-arms --arm baseline=baseline.jsonl --arm candidate=candidate.jsonl
 ```
 
 `--scores`, `--human-scores`, `--g1` and `--posel-dir` are optional. Any metric that needs a missing file is `null`, and the report lists that file under `not_supplied`. `SCHEMA.md` describes every file.
