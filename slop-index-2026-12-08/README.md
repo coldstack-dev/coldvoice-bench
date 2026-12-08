@@ -6,20 +6,22 @@
 
 [`Coldstack/coldvoice-rewrite-v2-9b`](https://huggingface.co/Coldstack/coldvoice-rewrite-v2-9b) (`64.5 MB` Apache-2.0 LoRA on `Qwen3.5-9B`, trained and published to Hugging Face zero-shot before we ever saw `theslopindex.com`) ranks **#1 of 90 on Essays (`8.5`)** and **#1 of 90 on Anti-Templating (`12.2`)** across all `112` official scenarios x `5` samples (`560` generations per model, `1,680` total generations, `0` errors).
 
+All ranks below are computed over the combined **90-model pool** (`87` published models in `site/public/bench.json` plus our `3` evaluated arms) using standard competition ranking (`1 + count(models with a strictly lower score)`).
+
 | Model | Overall (of 90) | Essay (of 90) | Templating (of 90) | Rhythm (of 90) | Conciseness (of 90) | Tells | Email | Slack | Social |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **[`Coldstack/coldvoice-rewrite-v2-9b`](https://huggingface.co/Coldstack/coldvoice-rewrite-v2-9b)** (`64.5 MB` LoRA) | **18.3** (#7) | **8.5 (#1 of 90)** | **12.2 (#1 of 90)** | **5.3** (#16) | 23.2 (#81) | 29.2 | 19.9 | 20.3 | 24.7 |
-| **`Coldstack/anti-slop-editor-v1-9b`** (`64.5 MB` LoRA) | **18.2** (#6) | 15.3 (#7) | 35.8 (#25) | 21.4 (#90) | **1.6** (#9) | **20.2** | 21.0 | **16.5** | 20.2 |
-| `Qwen3.5-9B` (`Q4_K_M`, stock base) | 17.5 (#4) | 13.4 (#2) | 31.5 (#17) | 14.5 (#73) | 4.6 (#27) | 21.9 | 19.4 | 16.8 | 20.2 |
-| `Prose` (Slashy, #1 published overall) | 16.4 (#1) | 14.5 (#4) | 31.5 | 20.0 | 0.3 (#1) | 23.5 | 20.0 | 18.9 | 12.2 |
-| `Mistral Large 4` | 18.8 (#8) | 13.8 (#3) | 26.0 (#9) | - | - | - | 24.0 | 13.9 | 23.6 |
-| `DeepSeek V4 (0813)` | 19.4 (#10) | 19.9 | 36.0 | 11.8 | 5.7 | 24.1 | 24.0 | 16.5 | 17.3 |
-| `GPT-6.2 Astra Pro` | 25.5 (#38) | 22.1 | 62.1 | 10.4 | 2.2 | 18.8 | - | - | - |
-| `Gemini 4 Neon` | 28.3 (#56) | 23.6 | 49.3 | 7.0 | 16.1 | 27.6 | - | - | - |
-| `Fable 5.2` | 29.3 (#62) | 21.4 | 64.3 | 10.7 | 9.3 | 18.8 | - | - | - |
-| `GPT-6.2 Sol` | 29.8 (#64) | 29.2 | 68.6 | 13.3 | 2.0 | 27.5 | - | - | - |
-| `Opus 5.5` | 36.7 (#82) | 35.2 | 66.4 | 7.2 | 22.7 | 28.0 | - | - | - |
-| `Sonnet 5.5` | 37.3 (#84) | 31.9 | 67.4 | 3.3 | 25.8 | 26.7 | - | - | - |
+| **`Coldstack/anti-slop-editor-v1-9b`** (`64.5 MB` LoRA) | **18.2** (#5, tied) | 15.3 (#7) | 35.8 (#25) | 21.4 (#90) | **1.6** (#9) | **20.2** | 21.0 | **16.5** | 20.2 |
+| `Qwen3.5-9B` (`Q4_K_M`, stock base) | 17.5 (#4) | 13.4 (#2) | 31.5 (#16, tied) | 14.5 (#73) | 4.6 (#27) | 21.9 | 19.4 | 16.8 | 20.2 |
+| `Prose` (Slashy, #1 published overall) | 16.4 (#1) | 14.5 (#4) | 31.5 (#16, tied) | 20.0 (#88) | 0.3 (#1) | 23.5 | 20.0 | 18.9 | 12.2 |
+| `Mistral Large 4` | 18.8 (#8) | 13.8 (#3) | 26.0 (#9) | 14.2 (#71) | 7.2 (#38) | 34.9 | 24.0 | 13.9 | 23.6 |
+| `DeepSeek V4 (0813)` | 19.4 (#10) | 19.9 (#18) | 36.0 (#26) | 11.8 (#56) | 5.7 (#31) | 24.1 | 24.0 | 16.5 | 17.3 |
+| `GPT-6.2 Astra Pro` | 25.5 (#40) | 22.1 (#34) | 62.1 (#70) | 10.4 (#46) | 2.2 (#13) | 18.8 | 29.7 | 26.9 | 23.4 |
+| `Gemini 4 Neon` | 28.3 (#59) | 23.6 (#45) | 49.3 (#54) | 7.0 (#28) | 16.1 (#66) | 27.6 | 30.8 | 22.1 | 36.6 |
+| `Fable 5.2` | 29.3 (#65) | 21.4 (#28) | 64.3 (#73) | 10.7 (#47) | 9.3 (#47) | 18.8 | 35.6 | 24.7 | 35.4 |
+| `GPT-6.2 Sol` | 29.8 (#66) | 29.2 (#69) | 68.6 (#81) | 13.3 (#65) | 2.0 (#11) | 27.5 | 32.1 | 26.1 | 31.8 |
+| `Opus 5.5` | 36.7 (#85) | 35.2 (#87) | 66.4 (#77) | 7.2 (#30) | 22.7 (#80) | 28.0 | 41.3 | 26.9 | 43.4 |
+| `Sonnet 5.5` | 37.3 (#87) | 31.9 (#81) | 67.4 (#79) | 3.3 (#10) | 25.8 (#84) | 26.7 | 48.1 | 26.9 | 42.3 |
 
 ### Honest Takeaways & Known Trade-Offs
 
@@ -38,7 +40,7 @@ mkdir -p /tmp/slop-index/runs/coldvoice-3arm && cp slop-index-2026-12-08/outputs
 python3 /tmp/slop-index/harness/score.py --run coldvoice-3arm
 ```
 
-Or run the self-contained verification script from this folder:
+Or run the self-contained verification script from the repository root:
 
 ```sh
 bash slop-index-2026-12-08/reproduce.sh
