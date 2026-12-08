@@ -3,6 +3,8 @@
 A benchmark for local writing models (MIT). It reports each of its four tracks separately, plus `v1.2` multi-arm comparison (`compare-arms`) with signed Fact Lock, Identity-Copy Jaccard guard, 8-gram Anti-Copy, and sliding-window `WIN_PASS`.
 
 > **Companion Compiler:** Want to compile your own private `129–177 MB` local voice LoRA and verify offline Ed25519 receipts? See **[`ColdStack-dev/coldvoice-compile`](https://github.com/ColdStack-dev/coldvoice-compile)** (`Apache-2.0`).
+>
+> **The Slop Index Receipts (2026-12-08):** All `1,680` raw unmodified outputs, verbatim `harness/score.py` receipts, 3 side-by-side essay comparisons, and a 3-line check-it-yourself script reproducing [`Coldstack/coldvoice-rewrite-v2-9b`](https://huggingface.co/Coldstack/coldvoice-rewrite-v2-9b) at **`8.5` Essays (#1 of 90)** and **`12.2` Anti-Templating (#1 of 90)** on the 60% mechanical layer (unaffiliated with Slashy): **[`slop-index-2026-12-08/`](slop-index-2026-12-08/)**.
 
 | Track | Items | What it checks |
 |---|---:|---|
