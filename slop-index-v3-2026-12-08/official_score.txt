@@ -1,0 +1,22 @@
+==============================================================================
+THE SLOP INDEX  run=coldvoice-v3-3arm   0 = writes like a pre-AI human
+==============================================================================
+
+model                       email    essay    slack   social    OVERALL
+coldvoice-rewrite-v2-9b      19.9      8.5     20.3     24.7       18.3
+qwen3.5-9b-stock             19.4     13.4     16.8     20.2       17.5
+coldvoice-rewrite-v3-9b      13.8      3.0     13.4     11.7       10.5
+
+model                     conciseness   templating       rhythm        tells
+coldvoice-rewrite-v2-9b          23.2         12.2          5.3         29.2
+qwen3.5-9b-stock                  4.6         31.5         14.5         21.9
+coldvoice-rewrite-v3-9b           5.5         14.0          8.7         18.2
+
+sensitivity (500 random reweightings, each axis 0.10-0.45):
+  exact ranking preserved in 54% of trials
+  sloppiest  = coldvoice-rewrite-v2-9b  in 54% of trials
+  cleanest   = coldvoice-rewrite-v3-9b  in 100% of trials
+
+weights: {'conciseness': 0.35, 'templating': 0.3, 'rhythm': 0.2, 'tells': 0.15}   ceiling: 3.0x human rate = 100
+excluded axes and why: see the module docstring (MTLD is wrong-signed,
+em-dash-alone measures typography era, detectors pin at 100% for all).

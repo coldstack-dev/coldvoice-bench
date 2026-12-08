@@ -4,7 +4,9 @@ A benchmark for local writing models (MIT). It reports each of its four tracks s
 
 > **Companion Compiler:** Want to compile your own private `129–177 MB` local voice LoRA and verify offline Ed25519 receipts? See **[`ColdStack-dev/coldvoice-compile`](https://github.com/ColdStack-dev/coldvoice-compile)** (`Apache-2.0`).
 >
-> **The Slop Index Receipts (2026-12-08):** All `1,680` raw unmodified outputs, verbatim `harness/score.py` receipts, 3 side-by-side essay comparisons, and a 3-line check-it-yourself script reproducing [`Coldstack/coldvoice-rewrite-v2-9b`](https://huggingface.co/Coldstack/coldvoice-rewrite-v2-9b) at **`8.5` Essays (#1 of 90)** and **`12.2` Anti-Templating (#1 of 90)** on the 60% mechanical layer (unaffiliated with Slashy): **[`slop-index-2026-12-08/`](slop-index-2026-12-08/)**.
+> **The Slop Index Receipts v3 (2026-12-08):** All `1,680` raw unmodified outputs (`v3`, `v2`, and stock `Qwen3.5-9B`), verbatim `harness/score.py` receipts, and a 1-command fresh-clone reproduction script reproducing [`Coldstack/coldvoice-rewrite-v3-9b`](https://huggingface.co/Coldstack/coldvoice-rewrite-v3-9b) at **`10.5` Overall (#1 of 90)**, **`3.0` Essays (#1)**, **`13.8` Email (#1)**, **`11.7` Social (#1)**, **`13.4` Slack (#2)**, and **`18.2` AI Tells (#1)** on the 60% mechanical layer (unaffiliated with Slashy): **[`slop-index-v3-2026-12-08/`](slop-index-v3-2026-12-08/)**.
+>
+> **The Slop Index Receipts v2 (2026-12-08):** Historical `v2` 3-arm pack reproducing [`Coldstack/coldvoice-rewrite-v2-9b`](https://huggingface.co/Coldstack/coldvoice-rewrite-v2-9b) at **`8.5` Essays (#1 of 90)** and **`12.2` Anti-Templating (#1 of 90)** on the 60% mechanical layer: **[`slop-index-2026-12-08/`](slop-index-2026-12-08/)**.
 
 | Track | Items | What it checks |
 |---|---:|---|
