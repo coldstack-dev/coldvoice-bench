@@ -1,3 +1,7 @@
+> **Archived:** ColdVoice and public Cold benchmarks now live at **[coldstack-dev/coldstack](https://github.com/coldstack-dev/coldstack)** and **[coldbench.dev](https://coldbench.dev)**.
+
+---
+
 # ColdVoice-Bench v1.2
 
 A benchmark for local writing models (MIT). It reports each of its four tracks separately, plus `v1.2` multi-arm comparison (`compare-arms`) with signed Fact Lock, Identity-Copy Jaccard guard, 8-gram Anti-Copy, and sliding-window `WIN_PASS`.
